@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>3D 幻境彈珠迷宮 | Marble Labyrinth</title>
+  <style>
+    :root {
+      --primary: #00f0ff;
+      --accent: #ff007f;
+      --gold: #ffd700;
+      --bg-glass: rgba(15, 20, 32, 0.78);
+      --border-glass: rgba(255, 255, 255, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #080b12;
+      color: #fff;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      touch-action: none;
+    }
+
+    #hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 100%);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      pointer-events: auto;
+      flex-wrap: wrap;
+    }
+
+    .stat-box {
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      padding: 8px 14px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      min-width: 92px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-value.highlight {
+      color: var(--gold);
+    }
+
+    button.icon-btn {
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.icon-btn:hover, button.icon-btn.active {
+      background: rgba(0, 240, 255, 0.2);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    #controls-hint {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      background: rgba(10, 15, 25, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #cbd5e1;
+      pointer-events: none;
+      text-align: center;
+      max-width: 94vw;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(5, 8, 15, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      transition: opacity 0.25s ease;
+    }
+
+    .overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .modal {
+      background: linear-gradient(145deg, rgba(24, 32, 50, 0.96), rgba(12, 16, 28, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .modal h1 {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--primary), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .modal p.subtitle {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .level-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .level-card:hover {
+      border-color: var(--primary);
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .level-card.active {
+      border-color: var(--gold);
+      background: rgba(255, 215, 0, 0.14);
+    }
+
+    .level-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .level-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .level-desc {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+      color: #fff;
+      border: none;
+      padding: 12px 26px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 14px;
+      cursor: pointer;
+      margin: 5px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 198, 255, 0.35);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 14px;
+      cursor: pointer;
+      margin: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: var(--primary);
+    }
+
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+      gap: 12px;
+    }
+
+    .setting-row label {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .setting-row small {
+      display: block;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    input[type="range"] {
+      width: 140px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    select {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      font-size: 14px;
+    }
+
+    .leaderboard-table th, .leaderboard-table td {
+      padding: 9px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+
+    .rank-1 { color: #ffd700; font-weight: 800; }
+    .rank-2 { color: #e2e8f0; font-weight: 700; }
+    .rank-3 { color: #cd7f32; font-weight: 700; }
+
+    #toast {
+      position: fixed;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      background: rgba(0, 240, 255, 0.94);
+      color: #050811;
+      font-weight: 800;
+      padding: 9px 20px;
+      border-radius: 999px;
+      z-index: 30;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      #hud { padding: 10px; gap: 6px; }
+      .stat-box { padding: 6px 9px; min-width: 70px; }
+      .stat-value { font-size: 14px; }
+      button.icon-btn { padding: 7px 10px; font-size: 12px; }
+      .modal { padding: 18px; }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <div id="hud">
+    <div class="hud-group">
+      <div class="stat-box"><div class="stat-label">關卡主題</div><div class="stat-value" id="hud-level">1/8 經典核桃木</div></div>
+      <div class="stat-box"><div class="stat-label">剩餘時間</div><div class="stat-value" id="hud-time">60.0s</div></div>
+      <div class="stat-box"><div class="stat-label">累計總分</div><div class="stat-value highlight" id="hud-score">0</div></div>
+    </div>
+    <div class="hud-group">
+      <button class="icon-btn" id="btn-toggle-gyro">📱 陀螺儀：關</button>
+      <button class="icon-btn" id="btn-reset-ball">🔄 重置球位</button>
+      <button class="icon-btn" id="btn-open-rank">🏆 排行榜</button>
+      <button class="icon-btn" id="btn-open-settings">⚙️ 設定</button>
+      <button class="icon-btn" id="btn-open-menu">🗺️ 選關</button>
+    </div>
+  </div>
+
+  <div id="toast">已儲存設定</div>
+  <div id="controls-hint">📱 傾斜手機/平板（開啟陀螺儀）｜🖱️ 拖曳滑動｜⌨️ 方向鍵 / WASD 傾斜迷宮板</div>
+
+  <div class="overlay" id="modal-menu">
+    <div class="modal">
+      <h1>3D 幻境彈珠迷宮</h1>
+      <p class="subtitle">支援陀螺儀體感傾斜・挑戰 8 大主題迷宮</p>
+      <div class="level-grid" id="level-grid"></div>
+      <div>
+        <button class="btn-primary" id="btn-start-game">▶ 開始挑戰</button>
+        <button class="btn-secondary" id="btn-menu-gyro">📱 啟用陀螺儀</button>
+        <button class="btn-secondary" id="btn-menu-rank">🏆 Top 10 排行榜</button>
+        <button class="btn-secondary" id="btn-menu-settings">⚙️ 遊戲設定</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="modal-result">
+    <div class="modal">
+      <h1 id="result-title">關卡完成！</h1>
+      <p class="subtitle" id="result-subtitle">精準的平衡控制！</p>
+      <div style="display:flex; justify-content:center; gap:16px; margin-bottom:20px;">
+        <div class="stat-box" style="min-width:120px;"><div class="stat-label">本關得分</div><div class="stat-value highlight" id="res-level-score">+0</div></div>
+        <div class="stat-box" style="min-width:120px;"><div class="stat-label">目前總分</div><div class="stat-value" id="res-total-score">0</div></div>
+      </div>
+      <div id="new-record-box" style="display:none; margin-bottom:18px;">
+        <p style="color:var(--gold); font-weight:700; margin-bottom:8px;">🎉 恭喜進入 Top 10 排行榜！請輸入大名：</p>
+        <input type="text" id="player-name-input" maxlength="12" placeholder="輸入玩家名稱" style="padding:10px 14px; border-radius:10px; border:1px solid var(--gold); background:#0f172a; color:#fff; font-size:15px; text-align:center;" />
+        <button class="btn-primary" id="btn-save-score" style="padding:10px 18px;">儲存成績</button>
+      </div>
+      <div id="result-actions">
+        <button class="btn-primary" id="btn-next-level">下一關 ➔</button>
+        <button class="btn-secondary" id="btn-retry-level">重玩本關</button>
+        <button class="btn-secondary" id="btn-result-menu">返回選單</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="modal-settings">
+    <div class="modal" style="max-width:480px;">
+      <h1>遊戲設定</h1>
+      <p class="subtitle">設定將自動儲存於本機瀏覽器</p>
+      <div class="setting-row">
+        <div><label>陀螺儀體感控制</label><small>直接傾斜手機或平板控制迷宮</small></div>
+        <input type="checkbox" id="set-gyro" style="width:20px; height:20px; accent-color:var(--primary);" />
+      </div>
+      <div class="setting-row">
+        <div><label>傾斜靈敏度</label><small>調整木板與陀螺儀傾斜反應</small></div>
+        <input type="range" id="set-sensitivity" min="0.5" max="2.2" step="0.1" value="1.0" />
+      </div>
+      <div class="setting-row">
+        <div><label>音效音量</label><small>滾動、碰撞與過關音效</small></div>
+        <input type="range" id="set-volume" min="0" max="1" step="0.05" value="0.7" />
+      </div>
+      <div class="setting-row">
+        <div><label>渲染畫質</label><small>調整解析度與陰影</small></div>
+        <select id="set-quality">
+          <option value="high">高畫質 (Ultra HD)</option>
+          <option value="medium">標準 (Balanced)</option>
+          <option value="low">流暢省電 (Performance)</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <div><label>反轉 Y 軸控制</label><small>上下傾斜方向反轉</small></div>
+        <input type="checkbox" id="set-invert-y" style="width:20px; height:20px; accent-color:var(--primary);" />
+      </div>
+      <div style="margin-top:20px;">
+        <button class="btn-primary" id="btn-close-settings">完成並儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="modal-rank">
+    <div class="modal" style="max-width:540px;">
+      <h1>🏆 Top 10 榮譽榜</h1>
+      <p class="subtitle">全關卡最高累計分數紀錄</p>
+      <table class="leaderboard-table">
+        <thead>
+          <tr><th>名次</th><th>玩家名稱</th><th>到達關卡</th><th>總分</th><th>日期</th></tr>
+        </thead>
+        <tbody id="rank-tbody"></tbody>
+      </table>
+      <div>
+        <button class="btn-primary" id="btn-close-rank">關閉</button>
+        <button class="btn-secondary" id="btn-clear-rank" style="font-size:12px; opacity:0.75;">清除紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import * as CANNON from 'cannon-es';
+
+    const STORAGE_KEYS = { SETTINGS: 'marble3d_settings_v2', SCORES: 'marble3d_top10_v2' };
+    const defaultSettings = { sensitivity: 1.0, volume: 0.7, quality: 'high', invertY: false, gyroEnabled: false };
+    let settings = { ...defaultSettings };
+    try {
+      const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS) || '{}');
+      if (parsed && typeof parsed === 'object') settings = { ...defaultSettings, ...parsed };
+    } catch (e) {}
+
+    function saveSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+      } catch (e) {}
+      applyQualitySettings();
+      updateGyroButtonUI();
+      showToast('設定已自動儲存');
+    }
+
+    function getTopScores() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SCORES) || 'null');
+        if (saved && Array.isArray(saved)) return saved;
+      } catch (e) {}
+      const initial = [
+        { name: '迷宮大師', level: 8, score: 19500, date: '2026-11-28' },
+        { name: '體感高手', level: 7, score: 15400, date: '2026-11-28' },
+        { name: '銀色閃電', level: 5, score: 10200, date: '2026-11-28' }
+      ];
+      try {
+        localStorage.setItem(STORAGE_KEYS.SCORES, JSON.stringify(initial));
+      } catch (e) {}
+      return initial;
+    }
+
+    function addNewScore(name, level, score) {
+      const list = getTopScores();
+      const today = new Date().toISOString().split('T')[0];
+      list.push({ name: (name || '').trim() || '無名英雄', level, score, date: today });
+      list.sort((a, b) => b.score - a.score);
+      const top10 = list.slice(0, 10);
+      try {
+        localStorage.setItem(STORAGE_KEYS.SCORES, JSON.stringify(top10));
+      } catch (e) {}
+      return top10;
+    }
+
+    function isTop10Score(score) {
+      if (score <= 0) return false;
+      const list = getTopScores();
+      return list.length < 10 || score > list[list.length - 1].score;
+    }
+
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.rollGain = null;
+        this.rollFilter = null;
+      }
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          this.ctx = new AudioCtx();
+          const bufferSize = this.ctx.sampleRate * 2;
+          const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+          const output = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
+          const whiteNoise = this.ctx.createBufferSource();
+          whiteNoise.buffer = noiseBuffer;
+          whiteNoise.loop = true;
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 180;
+          filter.Q.value = 1.5;
+          this.rollGain = this.ctx.createGain();
+          this.rollGain.gain.value = 0;
+          whiteNoise.connect(filter);
+          filter.connect(this.rollGain);
+          this.rollGain.connect(this.ctx.destination);
+          whiteNoise.start();
+          this.rollFilter = filter;
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+      updateRollSound(speed) {
+        if (!this.ctx || !this.rollGain) return;
+        this.rollGain.gain.setTargetAtTime(Math.min(speed / 12, 1) * 0.18 * settings.volume, this.ctx.currentTime, 0.05);
+        this.rollFilter.frequency.setTargetAtTime(120 + speed * 35, this.ctx.currentTime, 0.05);
+      }
+      playBounce(intensity = 0.5) {
+        if (!this.ctx || settings.volume <= 0) return;
+        const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(220 + intensity * 180, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(60, this.ctx.currentTime + 0.12);
+        gain.gain.setValueAtTime(Math.min(intensity, 1) * 0.35 * settings.volume, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.12);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.12);
+      }
+      playWin() {
+        if (!this.ctx || settings.volume <= 0) return;
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          const start = this.ctx.currentTime + idx * 0.09;
+          gain.gain.setValueAtTime(0.25 * settings.volume, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.45);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.45);
+        });
+      }
+      playLose() {
+        if (!this.ctx || settings.volume <= 0) return;
+        const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, this.ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(55, this.ctx.currentTime + 0.55);
+        gain.gain.setValueAtTime(0.25 * settings.volume, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.55);
+      }
+    }
+    const sound = new SoundEngine();
+
+    const LEVELS = [
+      {
+        id: 1, name: '經典核桃木', badge: '關卡 01', desc: '溫潤木質紋理與黃銅邊框，熟悉平衡手感。',
+        timeLimit: 60, gravity: -28, friction: 0.35, restitution: 0.45,
+        theme: { bg: 0x1a1410, fog: 0x1a1410, boardColor: 0x6b4423, wallColor: 0xd4af37, ballColor: 0xe2e8f0, ballMetalness: 0.92, ballRoughness: 0.12, goalColor: 0x10b981, trapColor: 0x090503, lightColor: 0xffeedd },
+        start: { x: -5.5, z: -5.5 }, goal: { x: 5.5, z: 5.5, r: 0.72 },
+        traps: [{ x: -2.5, z: -3.5, r: 0.65 }, { x: 1.5, z: -4.5, r: 0.65 }, { x: -4.2, z: 1.5, r: 0.68 }, { x: 0.0, z: 0.0, r: 0.72 }, { x: 3.5, z: 2.0, r: 0.65 }, { x: 1.8, z: 5.2, r: 0.65 }],
+        walls: [{ x: -3.5, z: -2.0, w: 4.5, d: 0.4 }, { x: 2.0, z: -2.2, w: 0.4, d: 4.5 }, { x: -1.5, z: 2.8, w: 5.0, d: 0.4 }, { x: 4.2, z: 3.5, w: 0.4, d: 3.2 }]
+      },
+      {
+        id: 2, name: '賽博霓虹', badge: '關卡 02', desc: '高反光黑曜石基板與雷射光牆，考驗精準走位。',
+        timeLimit: 65, gravity: -30, friction: 0.25, restitution: 0.65,
+        theme: { bg: 0x070913, fog: 0x070913, boardColor: 0x111827, wallColor: 0x00f0ff, ballColor: 0xff007f, ballMetalness: 0.85, ballRoughness: 0.15, goalColor: 0x00ff88, trapColor: 0x020205, lightColor: 0x00f0ff },
+        start: { x: -5.8, z: 5.8 }, goal: { x: 5.8, z: -5.8, r: 0.70 },
+        traps: [{ x: -3.5, z: 3.8, r: 0.68 }, { x: -5.2, z: 0.5, r: 0.65 }, { x: -1.2, z: 1.2, r: 0.72 }, { x: 1.5, z: -1.5, r: 0.72 }, { x: 4.5, z: 1.5, r: 0.68 }, { x: 0.0, z: -4.8, r: 0.68 }, { x: 3.2, z: -3.8, r: 0.65 }],
+        walls: [{ x: -3.5, z: 2.0, w: 0.4, d: 5.0 }, { x: -1.0, z: -1.5, w: 5.2, d: 0.4 }, { x: 2.5, z: 2.8, w: 4.5, d: 0.4 }, { x: 2.2, z: -4.2, w: 0.4, d: 3.5 }]
+      },
+      {
+        id: 3, name: '冰川極地', badge: '關卡 03', desc: '極低摩擦力冰面，請提早反向傾斜減速。',
+        timeLimit: 70, gravity: -28, friction: 0.03, restitution: 0.5,
+        theme: { bg: 0x0c1e2c, fog: 0x0c1e2c, boardColor: 0x7dd3fc, wallColor: 0xe0f2fe, ballColor: 0xf97316, ballMetalness: 0.75, ballRoughness: 0.1, goalColor: 0xfacc15, trapColor: 0x04101a, lightColor: 0xe0f2fe },
+        start: { x: 0.0, z: -5.8 }, goal: { x: 0.0, z: 5.8, r: 0.72 },
+        traps: [{ x: -2.5, z: -3.5, r: 0.68 }, { x: 2.5, z: -3.5, r: 0.68 }, { x: 0.0, z: -1.2, r: 0.75 }, { x: -4.5, z: 0.5, r: 0.70 }, { x: 4.5, z: 0.5, r: 0.70 }, { x: -2.2, z: 3.2, r: 0.68 }, { x: 2.2, z: 3.2, r: 0.68 }],
+        walls: [{ x: -3.2, z: -1.8, w: 3.2, d: 0.4 }, { x: 3.2, z: -1.8, w: 3.2, d: 0.4 }, { x: 0.0, z: 1.6, w: 4.6, d: 0.4 }, { x: -4.2, z: 4.2, w: 0.4, d: 3.2 }, { x: 4.2, z: 4.2, w: 0.4, d: 3.2 }]
+      },
+      {
+        id: 4, name: '熔岩地心', badge: '關卡 04', desc: '炙熱火山岩與密集深淵陷阱，容錯率極低。',
+        timeLimit: 75, gravity: -32, friction: 0.4, restitution: 0.35,
+        theme: { bg: 0x1a0805, fog: 0x1a0805, boardColor: 0x291d1b, wallColor: 0xff4500, ballColor: 0xfef08a, ballMetalness: 0.95, ballRoughness: 0.08, goalColor: 0x38bdf8, trapColor: 0xff2200, lightColor: 0xff7733 },
+        start: { x: -5.8, z: -5.8 }, goal: { x: 0.0, z: 0.0, r: 0.68 },
+        traps: [{ x: -3.2, z: -5.5, r: 0.65 }, { x: 2.0, z: -5.5, r: 0.68 }, { x: 5.5, z: -2.5, r: 0.68 }, { x: 5.5, z: 3.0, r: 0.68 }, { x: 1.5, z: 5.5, r: 0.68 }, { x: -3.5, z: 5.5, r: 0.68 }, { x: -5.5, z: 1.5, r: 0.68 }, { x: -2.4, z: -1.8, r: 0.65 }, { x: 2.4, z: 1.8, r: 0.65 }],
+        walls: [{ x: -1.2, z: -3.8, w: 7.5, d: 0.4 }, { x: 3.8, z: 0.2, w: 0.4, d: 7.5 }, { x: -0.5, z: 3.8, w: 7.5, d: 0.4 }, { x: -3.8, z: -0.2, w: 0.4, d: 4.5 }, { x: 0.0, z: -1.8, w: 3.6, d: 0.4 }]
+      },
+      {
+        id: 5, name: '星際太空', badge: '關卡 05', desc: '微重力與高彈性環境，彈珠容易彈跳飛越。',
+        timeLimit: 85, gravity: -14, friction: 0.2, restitution: 0.78,
+        theme: { bg: 0x050312, fog: 0x050312, boardColor: 0x1e1b4b, wallColor: 0xc084fc, ballColor: 0xffffff, ballMetalness: 1.0, ballRoughness: 0.05, goalColor: 0xf43f5e, trapColor: 0x000000, lightColor: 0xd8b4fe },
+        start: { x: -5.8, z: 0.0 }, goal: { x: 5.8, z: 0.0, r: 0.68 },
+        traps: [{ x: -3.5, z: -2.2, r: 0.70 }, { x: -3.5, z: 2.2, r: 0.70 }, { x: -1.0, z: -4.8, r: 0.72 }, { x: -1.0, z: 4.8, r: 0.72 }, { x: 0.0, z: 0.0, r: 0.82 }, { x: 2.5, z: -2.6, r: 0.70 }, { x: 2.5, z: 2.6, r: 0.70 }, { x: 4.6, z: -4.5, r: 0.68 }, { x: 4.6, z: 4.5, r: 0.68 }],
+        walls: [{ x: -2.2, z: 0.0, w: 0.4, d: 3.2 }, { x: 0.0, z: -2.5, w: 3.2, d: 0.4 }, { x: 0.0, z: 2.5, w: 3.2, d: 0.4 }, { x: 3.6, z: 0.0, w: 0.4, d: 3.4 }]
+      },
+      {
+        id: 6, name: '翡翠神廟', badge: '關卡 06', desc: '青玉石板與曲折迴廊，需要穩健節奏穿越。',
+        timeLimit: 80, gravity: -29, friction: 0.32, restitution: 0.42,
+        theme: { bg: 0x061a14, fog: 0x061a14, boardColor: 0x134e4a, wallColor: 0x34d399, ballColor: 0xfde047, ballMetalness: 0.88, ballRoughness: 0.14, goalColor: 0x22d3ee, trapColor: 0x020c09, lightColor: 0xa7f3d0 },
+        start: { x: -5.6, z: 5.6 }, goal: { x: 5.6, z: 5.6, r: 0.68 },
+        traps: [{ x: -3.8, z: 2.8, r: 0.66 }, { x: -1.5, z: 4.8, r: 0.66 }, { x: -1.5, z: -1.0, r: 0.70 }, { x: 1.5, z: 1.5, r: 0.70 }, { x: 3.8, z: -2.5, r: 0.68 }, { x: 2.2, z: 4.5, r: 0.66 }],
+        walls: [{ x: -3.0, z: 3.8, w: 0.4, d: 4.2 }, { x: -0.5, z: 1.6, w: 4.8, d: 0.4 }, { x: 1.8, z: -2.2, w: 0.4, d: 5.0 }, { x: 3.8, z: 2.2, w: 3.8, d: 0.4 }]
+      },
+      {
+        id: 7, name: '紫晶幻境', badge: '關卡 07', desc: '雙螺旋屏障與跳躍節奏，考驗瞬間煞車。',
+        timeLimit: 85, gravity: -31, friction: 0.22, restitution: 0.62,
+        theme: { bg: 0x140724, fog: 0x140724, boardColor: 0x3b0764, wallColor: 0xe879f9, ballColor: 0x38bdf8, ballMetalness: 0.92, ballRoughness: 0.1, goalColor: 0x4ade80, trapColor: 0x070112, lightColor: 0xf5d0fe },
+        start: { x: 5.6, z: -5.6 }, goal: { x: -5.6, z: 5.6, r: 0.68 },
+        traps: [{ x: 3.0, z: -3.2, r: 0.68 }, { x: 0.5, z: -5.0, r: 0.68 }, { x: 2.5, z: 1.2, r: 0.72 }, { x: 0.0, z: 0.0, r: 0.74 }, { x: -2.5, z: -1.2, r: 0.72 }, { x: -1.0, z: 4.2, r: 0.68 }, { x: -4.5, z: 2.0, r: 0.68 }],
+        walls: [{ x: 2.8, z: -1.2, w: 4.0, d: 0.4 }, { x: 0.0, z: -2.8, w: 0.4, d: 3.8 }, { x: -2.8, z: 1.2, w: 4.0, d: 0.4 }, { x: 0.0, z: 2.8, w: 0.4, d: 3.8 }]
+      },
+      {
+        id: 8, name: '極限深淵', badge: '關卡 08・終極魔王', desc: '高重力與密集陷阱迷宮，僅限頂尖平衡玩家。',
+        timeLimit: 90, gravity: -34, friction: 0.28, restitution: 0.55,
+        theme: { bg: 0x0b0c10, fog: 0x0b0c10, boardColor: 0x1f2833, wallColor: 0x66fcf1, ballColor: 0xfb7185, ballMetalness: 0.96, ballRoughness: 0.06, goalColor: 0xfacc15, trapColor: 0x000000, lightColor: 0xc5c6c7 },
+        start: { x: -5.8, z: -5.8 }, goal: { x: 5.8, z: 5.8, r: 0.66 },
+        traps: [{ x: -3.2, z: -4.6, r: 0.68 }, { x: -1.0, z: -2.5, r: 0.70 }, { x: 1.8, z: -4.5, r: 0.68 }, { x: 4.5, z: -2.0, r: 0.70 }, { x: -4.2, z: 0.5, r: 0.70 }, { x: -1.2, z: 1.5, r: 0.74 }, { x: 1.6, z: 1.2, r: 0.72 }, { x: 4.2, z: 3.2, r: 0.68 }, { x: -2.2, z: 4.8, r: 0.68 }, { x: 1.2, z: 4.8, r: 0.68 }],
+        walls: [{ x: -2.8, z: -1.2, w: 0.4, d: 4.4 }, { x: 0.5, z: -1.2, w: 4.2, d: 0.4 }, { x: 2.8, z: -0.5, w: 0.4, d: 4.4 }, { x: -0.5, z: 3.0, w: 4.4, d: 0.4 }]
+      }
+    ];
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+
+    function updateCameraFraming() {
+      const aspect = window.innerWidth / window.innerHeight;
+      camera.aspect = aspect;
+      if (aspect < 1) {
+        const scale = Math.min(1.65, 1.05 / Math.max(aspect, 0.48));
+        camera.position.set(0, 19.5 * scale, 14.0 * scale);
+      } else {
+        camera.position.set(0, 18.5, 13.5);
+      }
+      camera.lookAt(0, 0, 0.5);
+      camera.updateProjectionMatrix();
+    }
+    updateCameraFraming();
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    function applyQualitySettings() {
+      if (settings.quality === 'high') {
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+      } else if (settings.quality === 'medium') {
+        renderer.setPixelRatio(1.25);
+        renderer.shadowMap.enabled = true;
+      } else {
+        renderer.setPixelRatio(1);
+        renderer.shadowMap.enabled = false;
+      }
+    }
+    applyQualitySettings();
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.6);
+    dirLight.position.set(8, 22, 10);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(2048, 2048);
+    dirLight.shadow.camera.left = -10;
+    dirLight.shadow.camera.right = 10;
+    dirLight.shadow.camera.top = 10;
+    dirLight.shadow.camera.bottom = -10;
+    scene.add(dirLight);
+
+    const rimLight = new THREE.PointLight(0x00f0ff, 1.2, 30);
+    rimLight.position.set(-10, 8, -10);
+    scene.add(rimLight);
+
+    const world = new CANNON.World();
+    world.broadphase = new CANNON.NaiveBroadphase();
+    world.solver.iterations = 12;
+
+    let currentLevelIdx = 0, totalScore = 0, timeLeft = 60, isPlaying = false;
+    let ballFallingState = null, targetHolePos = null;
+    let tiltX = 0, tiltZ = 0, gyroTiltX = 0, gyroTiltZ = 0;
+    let gyroCalibrated = false, baseBeta = null, baseGamma = null;
+    const MAX_TILT = 0.24, BALL_RADIUS = 0.42;
+
+    const boardGroup = new THREE.Group();
+    scene.add(boardGroup);
+    let boardBodies = [], ballMesh = null, ballBody = null, goalRingMesh = null;
+
+    function createBoardTexture(baseHex) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = `#${new THREE.Color(baseHex).getHexString()}`;
+      ctx.fillRect(0, 0, 512, 512);
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      ctx.lineWidth = 2;
+      for (let i = 0; i <= 512; i += 32) {
+        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      return tex;
+    }
+
+    function loadLevel(idx) {
+      currentLevelIdx = idx;
+      const lvl = LEVELS[idx];
+      while (boardGroup.children.length > 0) {
+        boardGroup.remove(boardGroup.children[0]);
+      }
+      boardBodies.forEach(b => world.removeBody(b));
+      boardBodies = [];
+      if (ballMesh) scene.remove(ballMesh);
+      if (ballBody) world.removeBody(ballBody);
+
+      scene.background = new THREE.Color(lvl.theme.bg);
+      scene.fog = new THREE.FogExp2(lvl.theme.fog, 0.022);
+      dirLight.color.setHex(lvl.theme.lightColor);
+      world.gravity.set(0, lvl.gravity, 0);
+
+      const boardMatPhys = new CANNON.Material('board');
+      const ballMatPhys = new CANNON.Material('ball');
+      world.addContactMaterial(new CANNON.ContactMaterial(boardMatPhys, ballMatPhys, {
+        friction: lvl.friction,
+        restitution: lvl.restitution
+      }));
+
+      const boardSize = 14, half = boardSize / 2;
+      const boardShape = new THREE.Shape();
+      boardShape.moveTo(-half, -half);
+      boardShape.lineTo(half, -half);
+      boardShape.lineTo(half, half);
+      boardShape.lineTo(-half, half);
+      boardShape.closePath();
+
+      const goalHole = new THREE.Path();
+      goalHole.absarc(lvl.goal.x, -lvl.goal.z, lvl.goal.r, 0, Math.PI * 2, true);
+      boardShape.holes.push(goalHole);
+
+      lvl.traps.forEach(t => {
+        const hole = new THREE.Path();
+        hole.absarc(t.x, -t.z, t.r, 0, Math.PI * 2, true);
+        boardShape.holes.push(hole);
+      });
+
+      const boardGeo = new THREE.ExtrudeGeometry(boardShape, {
+        depth: 0.6,
+        bevelEnabled: true,
+        bevelSegments: 3,
+        steps: 1,
+        bevelSize: 0.06,
+        bevelThickness: 0.06
+      });
+      boardGeo.rotateX(-Math.PI / 2);
+      boardGeo.translate(0, -0.6, 0);
+
+      const boardMesh = new THREE.Mesh(boardGeo, new THREE.MeshStandardMaterial({
+        map: createBoardTexture(lvl.theme.boardColor),
+        roughness: 0.45,
+        metalness: 0.15
+      }));
+      boardMesh.receiveShadow = true;
+      boardGroup.add(boardMesh);
+
+      const groundBody = new CANNON.Body({ mass: 0, material: boardMatPhys });
+      groundBody.addShape(new CANNON.Box(new CANNON.Vec3(half, 0.5, half)), new CANNON.Vec3(0, -0.5, 0));
+      world.addBody(groundBody);
+      boardBodies.push(groundBody);
+
+      const goalCylinder = new THREE.Mesh(
+        new THREE.CylinderGeometry(lvl.goal.r, lvl.goal.r * 0.85, 0.65, 32, 1, true),
+        new THREE.MeshStandardMaterial({ color: lvl.theme.goalColor, emissive: lvl.theme.goalColor, emissiveIntensity: 0.8, side: THREE.BackSide })
+      );
+      goalCylinder.position.set(lvl.goal.x, -0.32, lvl.goal.z);
+      boardGroup.add(goalCylinder);
+
+      const goalBottom = new THREE.Mesh(
+        new THREE.CircleGeometry(lvl.goal.r * 0.9, 32),
+        new THREE.MeshBasicMaterial({ color: lvl.theme.goalColor })
+      );
+      goalBottom.rotation.x = -Math.PI / 2;
+      goalBottom.position.set(lvl.goal.x, -0.62, lvl.goal.z);
+      boardGroup.add(goalBottom);
+
+      goalRingMesh = new THREE.Mesh(
+        new THREE.RingGeometry(lvl.goal.r, lvl.goal.r + 0.16, 32),
+        new THREE.MeshBasicMaterial({ color: lvl.theme.goalColor, side: THREE.DoubleSide })
+      );
+      goalRingMesh.rotation.x = -Math.PI / 2;
+      goalRingMesh.position.set(lvl.goal.x, 0.02, lvl.goal.z);
+      boardGroup.add(goalRingMesh);
+
+      lvl.traps.forEach(t => {
+        const trapWall = new THREE.Mesh(
+          new THREE.CylinderGeometry(t.r, t.r * 0.8, 0.65, 28, 1, true),
+          new THREE.MeshStandardMaterial({ color: lvl.theme.trapColor, emissive: lvl.theme.trapColor, emissiveIntensity: lvl.id === 4 ? 0.6 : 0.05, side: THREE.BackSide })
+        );
+        trapWall.position.set(t.x, -0.32, t.z);
+        boardGroup.add(trapWall);
+
+        const trapRim = new THREE.Mesh(
+          new THREE.RingGeometry(t.r, t.r + 0.08, 28),
+          new THREE.MeshBasicMaterial({ color: lvl.id === 4 ? 0xff4500 : 0x000000, transparent: true, opacity: 0.65, side: THREE.DoubleSide })
+        );
+        trapRim.rotation.x = -Math.PI / 2;
+        trapRim.position.set(t.x, 0.015, t.z);
+        boardGroup.add(trapRim);
+      });
+
+      const wallMatVisual = new THREE.MeshStandardMaterial({
+        color: lvl.theme.wallColor,
+        roughness: 0.25,
+        metalness: 0.6,
+        emissive: (lvl.id === 2 || lvl.id === 5) ? lvl.theme.wallColor : 0x000000,
+        emissiveIntensity: (lvl.id === 2 || lvl.id === 5) ? 0.35 : 0
+      });
+
+      [
+        { x: 0, z: -half - 0.25, w: boardSize + 1, d: 0.5, h: 0.9 },
+        { x: 0, z: half + 0.25, w: boardSize + 1, d: 0.5, h: 0.9 },
+        { x: -half - 0.25, z: 0, w: 0.5, d: boardSize, h: 0.9 },
+        { x: half + 0.25, z: 0, w: 0.5, d: boardSize, h: 0.9 },
+        ...lvl.walls.map(w => ({ ...w, h: 0.72 }))
+      ].forEach(w => {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w.w, w.h, w.d), wallMatVisual);
+        mesh.position.set(w.x, w.h / 2 - 0.05, w.z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        boardGroup.add(mesh);
+
+        const body = new CANNON.Body({ mass: 0, material: boardMatPhys });
+        body.addShape(new CANNON.Box(new CANNON.Vec3(w.w / 2, w.h / 2, w.d / 2)));
+        body.position.set(w.x, w.h / 2 - 0.05, w.z);
+        world.addBody(body);
+        boardBodies.push(body);
+      });
+
+      ballMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(BALL_RADIUS, 36, 36),
+        new THREE.MeshStandardMaterial({
+          color: lvl.theme.ballColor,
+          metalness: lvl.theme.ballMetalness,
+          roughness: lvl.theme.ballRoughness
+        })
+      );
+      ballMesh.castShadow = true;
+      scene.add(ballMesh);
+
+      ballBody = new CANNON.Body({
+        mass: 1.5,
+        material: ballMatPhys,
+        linearDamping: 0.12,
+        angularDamping: 0.2
+      });
+      ballBody.addShape(new CANNON.Sphere(BALL_RADIUS));
+      ballBody.addEventListener('collide', (e) => {
+        const relVel = e.contact.getImpactVelocityAlongNormal();
+        if (relVel > 1.8) sound.playBounce(Math.min(relVel / 12, 1));
+      });
+      world.addBody(ballBody);
+
+      resetBallPosition();
+      updateHUD();
+    }
+
+    function resetBallPosition() {
+      const lvl = LEVELS[currentLevelIdx];
+      tiltX = 0;
+      tiltZ = 0;
+      boardGroup.rotation.set(0, 0, 0);
+      ballFallingState = null;
+      targetHolePos = null;
+      ballBody.velocity.set(0, 0, 0);
+      ballBody.angularVelocity.set(0, 0, 0);
+      ballBody.position.set(lvl.start.x, BALL_RADIUS + 0.3, lvl.start.z);
+      ballBody.collisionResponse = true;
+      ballMesh.position.set(lvl.start.x, BALL_RADIUS + 0.3, lvl.start.z);
+    }
+
+    function updateGyroButtonUI() {
+      const btn = document.getElementById('btn-toggle-gyro');
+      if (btn) {
+        btn.textContent = settings.gyroEnabled ? '📱 陀螺儀：開' : '📱 陀螺儀：關';
+        btn.classList.toggle('active', settings.gyroEnabled);
+      }
+      const setGyro = document.getElementById('set-gyro');
+      if (setGyro) setGyro.checked = settings.gyroEnabled;
+    }
+
+    function handleDeviceOrientation(event) {
+      if (!settings.gyroEnabled || event.beta === null || event.gamma === null) return;
+      if (!gyroCalibrated) {
+        baseBeta = event.beta;
+        baseGamma = event.gamma;
+        gyroCalibrated = true;
+      }
+      const angle = (screen.orientation && typeof screen.orientation.angle === 'number')
+        ? screen.orientation.angle
+        : (window.orientation || 0);
+      const dBeta = THREE.MathUtils.clamp(event.beta - baseBeta, -35, 35);
+      const dGamma = THREE.MathUtils.clamp(event.gamma - baseGamma, -35, 35);
+      let deltaX = dBeta, deltaZ = -dGamma;
+      if (angle === 90) {
+        deltaX = -dGamma;
+        deltaZ = -dBeta;
+      } else if (angle === -90 || angle === 270) {
+        deltaX = dGamma;
+        deltaZ = dBeta;
+      }
+      const yDir = settings.invertY ? -1 : 1;
+      const factor = (MAX_TILT / 25) * settings.sensitivity;
+      gyroTiltX = THREE.MathUtils.clamp(deltaX * factor * yDir, -MAX_TILT, MAX_TILT);
+      gyroTiltZ = THREE.MathUtils.clamp(deltaZ * factor, -MAX_TILT, MAX_TILT);
+    }
+
+    async function enableGyroscope() {
+      sound.init();
+      gyroCalibrated = false;
+      baseBeta = null;
+      baseGamma = null;
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try {
+          const state = await DeviceOrientationEvent.requestPermission();
+          if (state !== 'granted') {
+            settings.gyroEnabled = false;
+            saveSettings();
+            showToast('未取得陀螺儀權限');
+            return;
+          }
+        } catch (err) {
+          showToast('陀螺儀權限請求失敗');
+          return;
+        }
+      }
+      if (!window._gyroListenerAttached) {
+        window.addEventListener('deviceorientation', handleDeviceOrientation, true);
+        window._gyroListenerAttached = true;
+      }
+      settings.gyroEnabled = true;
+      saveSettings();
+      showToast('已啟用陀螺儀體感控制');
+    }
+
+    function toggleGyroscope() {
+      if (settings.gyroEnabled) {
+        settings.gyroEnabled = false;
+        gyroTiltX = 0;
+        gyroTiltZ = 0;
+        saveSettings();
+        showToast('已關閉陀螺儀');
+      } else {
+        enableGyroscope();
+      }
+    }
+
+    updateGyroButtonUI();
+    if (settings.gyroEnabled) {
+      window.addEventListener('deviceorientation', handleDeviceOrientation, true);
+      window._gyroListenerAttached = true;
+    }
+
+    let isPointerDown = false, lastPointerX = 0, lastPointerY = 0;
+    const keysPressed = {};
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.modal') || e.target.closest('#hud')) return;
+      sound.init();
+      isPointerDown = true;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isPointerDown || !isPlaying || ballFallingState) return;
+      const dx = e.clientX - lastPointerX, dy = e.clientY - lastPointerY;
+      lastPointerX = e.clientX;
+      lastPointerY = e.clientY;
+      const sens = 0.0028 * settings.sensitivity, yDir = settings.invertY ? -1 : 1;
+      tiltZ = THREE.MathUtils.clamp(tiltZ - dx * sens, -MAX_TILT, MAX_TILT);
+      tiltX = THREE.MathUtils.clamp(tiltX + dy * sens * yDir, -MAX_TILT, MAX_TILT);
+    });
+
+    window.addEventListener('pointerup', () => { isPointerDown = false; });
+    window.addEventListener('pointercancel', () => { isPointerDown = false; });
+    window.addEventListener('keydown', (e) => { sound.init(); keysPressed[e.code] = true; });
+    window.addEventListener('keyup', (e) => { keysPressed[e.code] = false; });
+
+    function handleControls(dt) {
+      if (!isPlaying || ballFallingState) return;
+      const speed = 1.1 * settings.sensitivity * dt, yDir = settings.invertY ? -1 : 1;
+      let keyMoved = false;
+      if (keysPressed['ArrowLeft'] || keysPressed['KeyA']) { tiltZ = THREE.MathUtils.clamp(tiltZ + speed, -MAX_TILT, MAX_TILT); keyMoved = true; }
+      if (keysPressed['ArrowRight'] || keysPressed['KeyD']) { tiltZ = THREE.MathUtils.clamp(tiltZ - speed, -MAX_TILT, MAX_TILT); keyMoved = true; }
+      if (keysPressed['ArrowUp'] || keysPressed['KeyW']) { tiltX = THREE.MathUtils.clamp(tiltX - speed * yDir, -MAX_TILT, MAX_TILT); keyMoved = true; }
+      if (keysPressed['ArrowDown'] || keysPressed['KeyS']) { tiltX = THREE.MathUtils.clamp(tiltX + speed * yDir, -MAX_TILT, MAX_TILT); keyMoved = true; }
+
+      if (settings.gyroEnabled && !keyMoved && !isPointerDown) {
+        tiltX = THREE.MathUtils.lerp(tiltX, gyroTiltX, Math.min(1, dt * 12));
+        tiltZ = THREE.MathUtils.lerp(tiltZ, gyroTiltZ, Math.min(1, dt * 12));
+      } else if (!keyMoved && !isPointerDown) {
+        tiltX *= Math.pow(0.15, dt);
+        tiltZ *= Math.pow(0.15, dt);
+      }
+    }
+
+    const clock = new THREE.Clock();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (isPlaying) {
+        handleControls(dt);
+        if (!ballFallingState) {
+          timeLeft -= dt;
+          if (timeLeft <= 0) {
+            timeLeft = 0;
+            triggerGameOver('時間到！', '動作太慢了，差一點就成功！');
+          }
+          document.getElementById('hud-time').textContent = `${timeLeft.toFixed(1)}s`;
+        }
+
+        const lvl = LEVELS[currentLevelIdx], g = Math.abs(lvl.gravity);
+        world.gravity.set(-Math.sin(tiltZ) * g, -Math.cos(tiltX) * Math.cos(tiltZ) * g, Math.sin(tiltX) * g);
+        boardGroup.rotation.x = tiltX;
+        boardGroup.rotation.z = tiltZ;
+
+        if (!ballFallingState) {
+          world.step(1 / 60, dt, 3);
+          const speed = Math.hypot(ballBody.velocity.x, ballBody.velocity.z);
+          sound.updateRollSound(ballBody.position.y <= BALL_RADIUS + 0.08 ? speed : 0);
+
+          if (ballBody.position.y < BALL_RADIUS + 0.25) {
+            const bx = ballBody.position.x, bz = ballBody.position.z;
+            if (Math.hypot(bx - lvl.goal.x, bz - lvl.goal.z) < lvl.goal.r * 0.78) {
+              ballFallingState = 'win';
+              targetHolePos = { x: lvl.goal.x, z: lvl.goal.z };
+              sound.updateRollSound(0);
+              sound.playWin();
+            }
+            if (!ballFallingState) {
+              for (const t of lvl.traps) {
+                if (Math.hypot(bx - t.x, bz - t.z) < t.r * 0.76) {
+                  ballFallingState = 'trap';
+                  targetHolePos = { x: t.x, z: t.z };
+                  sound.updateRollSound(0);
+                  sound.playLose();
+                  break;
+                }
+              }
+            }
+          }
+        } else {
+          ballBody.position.x += (targetHolePos.x - ballBody.position.x) * 10 * dt;
+          ballBody.position.z += (targetHolePos.z - ballBody.position.z) * 10 * dt;
+          ballBody.position.y -= 4.5 * dt;
+          if (ballBody.position.y < -1.1) {
+            if (ballFallingState === 'win') {
+              handleLevelComplete();
+            } else {
+              timeLeft = Math.max(0, timeLeft - 5);
+              showToast('掉入陷阱！時間 -5 秒');
+              resetBallPosition();
+            }
+          }
+        }
+
+        const localPos = new THREE.Vector3(ballBody.position.x, ballBody.position.y, ballBody.position.z);
+        localPos.applyEuler(boardGroup.rotation);
+        ballMesh.position.copy(localPos);
+
+        const boardQuat = new THREE.Quaternion().setFromEuler(boardGroup.rotation);
+        const ballQuat = new THREE.Quaternion(ballBody.quaternion.x, ballBody.quaternion.y, ballBody.quaternion.z, ballBody.quaternion.w);
+        ballMesh.quaternion.copy(boardQuat).multiply(ballQuat);
+      }
+
+      if (goalRingMesh) {
+        const pulse = 1 + Math.sin(performance.now() * 0.006) * 0.08;
+        goalRingMesh.scale.set(pulse, pulse, 1);
+      }
+      renderer.render(scene, camera);
+    }
+
+    function updateHUD() {
+      const lvl = LEVELS[currentLevelIdx];
+      document.getElementById('hud-level').textContent = `${lvl.id}/${LEVELS.length} ${lvl.name}`;
+      document.getElementById('hud-time').textContent = `${timeLeft.toFixed(1)}s`;
+      document.getElementById('hud-score').textContent = totalScore.toLocaleString();
+    }
+
+    function startLevel(idx, resetTotal = false) {
+      sound.init();
+      gyroCalibrated = false;
+      if (resetTotal) totalScore = 0;
+      timeLeft = LEVELS[idx].timeLimit;
+      loadLevel(idx);
+      isPlaying = true;
+      hideAllModals();
+    }
+
+    function handleLevelComplete() {
+      isPlaying = false;
+      const lvl = LEVELS[currentLevelIdx];
+      const levelScore = Math.round(1000 + timeLeft * 35 + lvl.id * 250);
+      totalScore += levelScore;
+      updateHUD();
+      const isLastLevel = currentLevelIdx >= LEVELS.length - 1;
+      document.getElementById('result-title').textContent = isLastLevel ? '🎊 恭喜全破 8 大關卡！' : `✨ 第 ${lvl.id} 關「${lvl.name}」過關！`;
+      document.getElementById('result-subtitle').textContent = isLastLevel ? '您已征服所有物理難關！' : `剩餘時間獎勵 +${Math.round(timeLeft * 35)} 分`;
+      document.getElementById('res-level-score').textContent = `+${levelScore.toLocaleString()}`;
+      document.getElementById('res-total-score').textContent = totalScore.toLocaleString();
+      document.getElementById('btn-next-level').style.display = isLastLevel ? 'none' : 'inline-block';
+      document.getElementById('new-record-box').style.display = (isLastLevel && isTop10Score(totalScore)) ? 'block' : 'none';
+      document.getElementById('modal-result').classList.remove('hidden');
+    }
+
+    function triggerGameOver(title, subtitle) {
+      isPlaying = false;
+      sound.updateRollSound(0);
+      sound.playLose();
+      document.getElementById('result-title').textContent = title;
+      document.getElementById('result-subtitle').textContent = subtitle;
+      document.getElementById('res-level-score').textContent = '+0';
+      document.getElementById('res-total-score').textContent = totalScore.toLocaleString();
+      document.getElementById('btn-next-level').style.display = 'none';
+      document.getElementById('new-record-box').style.display = isTop10Score(totalScore) ? 'block' : 'none';
+      document.getElementById('modal-result').classList.remove('hidden');
+    }
+
+    function hideAllModals() {
+      document.querySelectorAll('.overlay').forEach(el => el.classList.add('hidden'));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function renderLevelCards() {
+      const grid = document.getElementById('level-grid');
+      grid.innerHTML = '';
+      LEVELS.forEach((lvl, idx) => {
+        const card = document.createElement('div');
+        card.className = `level-card ${idx === currentLevelIdx ? 'active' : ''}`;
+        card.innerHTML = `<div class="level-badge">${lvl.badge}</div><div class="level-title">${lvl.id}. ${lvl.name}</div><div class="level-desc">${lvl.desc}</div>`;
+        card.addEventListener('click', () => {
+          currentLevelIdx = idx;
+          renderLevelCards();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    function escapeHTML(str) {
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+      return String(str).replace(/[&<>"']/g, m => map[m]);
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('rank-tbody');
+      tbody.innerHTML = getTopScores().map((item, i) => {
+        const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : '';
+        const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+        return `<tr class="${rankClass}"><td>${medal}</td><td>${escapeHTML(item.name)}</td><td>第 ${item.level} 關</td><td>${item.score.toLocaleString()}</td><td style="color:#64748b; font-size:12px;">${escapeHTML(item.date)}</td></tr>`;
+      }).join('');
+    }
+
+    document.getElementById('btn-toggle-gyro').addEventListener('click', toggleGyroscope);
+    document.getElementById('btn-menu-gyro').addEventListener('click', enableGyroscope);
+    document.getElementById('btn-start-game').addEventListener('click', () => startLevel(currentLevelIdx, true));
+    document.getElementById('btn-next-level').addEventListener('click', () => {
+      if (currentLevelIdx + 1 < LEVELS.length) startLevel(currentLevelIdx + 1, false);
+    });
+    document.getElementById('btn-retry-level').addEventListener('click', () => startLevel(currentLevelIdx, false));
+    document.getElementById('btn-result-menu').addEventListener('click', () => {
+      hideAllModals();
+      renderLevelCards();
+      document.getElementById('modal-menu').classList.remove('hidden');
+    });
+    document.getElementById('btn-reset-ball').addEventListener('click', () => {
+      if (isPlaying) {
+        resetBallPosition();
+        showToast('已重置彈珠至起點');
+      }
+    });
+    document.getElementById('btn-open-menu').addEventListener('click', () => {
+      isPlaying = false;
+      sound.updateRollSound(0);
+      renderLevelCards();
+      hideAllModals();
+      document.getElementById('modal-menu').classList.remove('hidden');
+    });
+
+    ['btn-open-rank', 'btn-menu-rank'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        isPlaying = false;
+        sound.updateRollSound(0);
+        renderLeaderboard();
+        hideAllModals();
+        document.getElementById('modal-rank').classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('btn-close-rank').addEventListener('click', () => {
+      hideAllModals();
+      document.getElementById('modal-menu').classList.remove('hidden');
+    });
+    document.getElementById('btn-clear-rank').addEventListener('click', () => {
+      try { localStorage.removeItem(STORAGE_KEYS.SCORES); } catch (e) {}
+      renderLeaderboard();
+      showToast('排行榜已重置');
+    });
+    document.getElementById('btn-save-score').addEventListener('click', () => {
+      addNewScore(document.getElementById('player-name-input').value, LEVELS[currentLevelIdx].id, totalScore);
+      document.getElementById('new-record-box').style.display = 'none';
+      showToast('成績已登錄至 Top 10！');
+    });
+
+    const setGyro = document.getElementById('set-gyro');
+    const setSens = document.getElementById('set-sensitivity');
+    const setVol = document.getElementById('set-volume');
+    const setQual = document.getElementById('set-quality');
+    const setInvY = document.getElementById('set-invert-y');
+
+    ['btn-open-settings', 'btn-menu-settings'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        isPlaying = false;
+        sound.updateRollSound(0);
+        setGyro.checked = settings.gyroEnabled;
+        setSens.value = settings.sensitivity;
+        setVol.value = settings.volume;
+        setQual.value = settings.quality;
+        setInvY.checked = settings.invertY;
+        hideAllModals();
+        document.getElementById('modal-settings').classList.remove('hidden');
+      });
+    });
+
+    setGyro.addEventListener('change', () => {
+      if (setGyro.checked) {
+        enableGyroscope();
+      } else {
+        settings.gyroEnabled = false;
+        gyroTiltX = 0;
+        gyroTiltZ = 0;
+        saveSettings();
+      }
+    });
+    setSens.addEventListener('input', () => { settings.sensitivity = parseFloat(setSens.value); saveSettings(); });
+    setVol.addEventListener('input', () => { settings.volume = parseFloat(setVol.value); saveSettings(); });
+    setQual.addEventListener('change', () => { settings.quality = setQual.value; saveSettings(); });
+    setInvY.addEventListener('change', () => { settings.invertY = setInvY.checked; saveSettings(); });
+
+    document.getElementById('btn-close-settings').addEventListener('click', () => {
+      hideAllModals();
+      document.getElementById('modal-menu').classList.remove('hidden');
+    });
+
+    window.addEventListener('resize', () => {
+      updateCameraFraming();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    renderLevelCards();
+    loadLevel(0);
+    animate();
+  </script>
+</body>
+</html>
