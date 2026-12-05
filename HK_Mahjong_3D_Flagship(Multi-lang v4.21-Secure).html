@@ -944,7 +944,7 @@ html, body {
 <div id="wifi-modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden backdrop-blur-sm p-2 sm:p-3">
  <div class="bg-slate-900 border-2 border-indigo-500/60 rounded-2xl w-full max-w-lg max-h-[94dvh] p-3 sm:p-4 shadow-2xl flex flex-col overflow-hidden">
   <div class="flex items-center justify-between pb-2 border-b border-slate-800 shrink-0">
-   <h3 class="text-sm sm:text-lg font-black text-indigo-400 flex items-center gap-1.5 truncate pr-2" id="wifi-modal-title">📡 P2P 4 碼房號連線對戰</h3>
+   <h3 class="text-sm sm:text-lg font-black text-indigo-400 flex items-center gap-1.5 truncate pr-2" id="wifi-modal-title">📡 P2P 8 碼房號連線對戰</h3>
    <button onclick="closeWifiModal()" class="text-slate-400 hover:text-white text-lg sm:text-xl font-bold px-2 shrink-0">✕</button>
   </div>
   <div class="py-2 space-y-2.5 overflow-y-auto min-h-0 flex-1 text-xs pr-0.5">
@@ -970,10 +970,10 @@ html, body {
     <div class="bg-slate-800/80 p-3 rounded-xl border border-indigo-500/40 flex flex-col justify-between space-y-2">
      <div>
       <div class="font-bold text-indigo-300 mb-1" id="lbl-wifi-host-title">🏠 主持者建立房間</div>
-      <p class="text-[11px] text-slate-400" id="lbl-wifi-host-desc">隨機建立 4 碼房間號碼，分享給親友即可同步牌局與設定。</p>
+      <p class="text-[11px] text-slate-400" id="lbl-wifi-host-desc">隨機建立 8 碼房間號碼，分享給親友即可同步牌局與設定。</p>
      </div>
      <div class="bg-slate-950 border border-indigo-500/50 rounded-xl py-2 text-center">
-      <div class="text-[10px] text-slate-400" id="lbl-wifi-room-code">房間號碼 (4 碼)</div>
+      <div class="text-[10px] text-slate-400" id="lbl-wifi-room-code">房間號碼 (8 碼)</div>
       <div id="host-room-code-display" class="text-xl sm:text-2xl font-mono font-black tracking-wider text-amber-400">---- ----</div>
      </div>
      <button onclick="createPeerHostRoom()" id="btn-create-room" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2 rounded-lg transition shadow">🎲 隨機建立房間號碼</button>
@@ -981,7 +981,7 @@ html, body {
     <div class="bg-slate-800/80 p-3 rounded-xl border border-emerald-500/40 flex flex-col justify-between space-y-2">
      <div>
       <div class="font-bold text-emerald-300 mb-1" id="lbl-wifi-join-title">🤝 輸入房號加入牌局</div>
-      <p class="text-[11px] text-slate-400" id="lbl-wifi-join-desc">輸入主持者的 4 碼房號並加入，自動同步房主的番數與外觀設定。</p>
+      <p class="text-[11px] text-slate-400" id="lbl-wifi-join-desc">輸入主持者的 8 碼房號並加入，自動同步房主的番數與外觀設定。</p>
      </div>
      <input type="text" id="join-room-code-input" maxlength="9" inputmode="numeric" placeholder="8-digit code (e.g. 1234-5678)" class="w-full bg-slate-950 border border-emerald-500/60 rounded-xl py-2 text-center text-xl font-mono font-black tracking-widest text-emerald-300 focus:outline-none">
      <button onclick="joinPeerHostRoom()" id="btn-join-room" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-lg transition shadow">🚀 加入房間</button>
@@ -1288,20 +1288,20 @@ const I18N_DICT = {
    btnDone: '完成'
   },
   wifi: {
-   title: '📡 P2P 4 碼房號連線對戰',
-   desc: '支援同區網或遠端 4 碼 PeerJS 房號對戰（房主修改設定會自動同步給所有連線玩家，本機玩家名稱與籌碼各自獨立保存）。',
+   title: '📡 P2P 8 碼房號連線對戰',
+   desc: '支援同區網或遠端 8 碼 PeerJS 房號對戰（房主修改設定會自動同步給所有連線玩家，本機玩家名稱與籌碼各自獨立保存）。',
    nick: '您的暱稱：',
    seatTitle: '💺 選擇入座方位 (自動檢查防重複)：',
    seatCur: (w) => `目前座位：${w}`,
    seatSelected: (w) => `${w} (已選)`,
    seatOccupied: (w) => `${w} (已佔)`,
    hostTitle: '🏠 主持者建立房間',
-   hostDesc: '隨機建立 4 碼房間號碼，分享給親友即可同步牌局與設定。',
-   roomCodeLabel: '房間號碼 (4 碼)',
+   hostDesc: '隨機建立 8 碼房間號碼，分享給親友即可同步牌局與設定。',
+   roomCodeLabel: '房間號碼 (8 碼)',
    btnCreate: '🎲 隨機建立房間號碼',
    joinTitle: '🤝 輸入房號加入牌局',
-   joinDesc: '輸入主持者的 4 碼房號並加入，自動同步房主的番數與外觀設定。',
-   joinPlaceholder: '輸入 4 碼房號',
+   joinDesc: '輸入主持者的 8 碼房號並加入，自動同步房主的番數與外觀設定。',
+   joinPlaceholder: '輸入 8 碼房號',
    btnJoin: '🚀 加入房間',
    btnDisconnect: '🔌 斷開網路連線 (返回單機模式)',
    statusOffline: '目前狀態：單機離線模式',
@@ -1537,20 +1537,20 @@ const I18N_DICT = {
    btnDone: '完成'
   },
   wifi: {
-   title: '📡 P2P 4 码房号连线对战',
-   desc: '支持同局域网或远程 4 码 PeerJS 房号对战（房主修改设置会自动同步给所有连线玩家，本机玩家名称与筹码各自独立保存）。',
+   title: '📡 P2P 8 码房号连线对战',
+   desc: '支持同局域网或远程 8 码 PeerJS 房号对战（房主修改设置会自动同步给所有连线玩家，本机玩家名称与筹码各自独立保存）。',
    nick: '您的昵称：',
    seatTitle: '💺 选择入座方位 (自动检查防重复)：',
    seatCur: (w) => `当前座位：${w}`,
    seatSelected: (w) => `${w} (已选)`,
    seatOccupied: (w) => `${w} (已占)`,
    hostTitle: '🏠 主持者建立房间',
-   hostDesc: '随机建立 4 码房间号码，分享给亲友即可同步牌局与设置。',
-   roomCodeLabel: '房间号码 (4 码)',
+   hostDesc: '随机建立 8 码房间号码，分享给亲友即可同步牌局与设置。',
+   roomCodeLabel: '房间号码 (8 码)',
    btnCreate: '🎲 随机建立房间号码',
    joinTitle: '🤝 输入房号加入牌局',
-   joinDesc: '输入主持者的 4 码房号并加入，自动同步房主的番数与外观设置。',
-   joinPlaceholder: '输入 4 码房号',
+   joinDesc: '输入主持者的 8 码房号并加入，自动同步房主的番数与外观设置。',
+   joinPlaceholder: '输入 8 码房号',
    btnJoin: '🚀 加入房间',
    btnDisconnect: '🔌 断开网络连线 (返回单机模式)',
    statusOffline: '当前状态：单机离线模式',
@@ -1786,20 +1786,20 @@ const I18N_DICT = {
    btnDone: 'Done'
   },
   wifi: {
-   title: '📡 P2P 4-Digit Room Multiplayer',
-   desc: 'Supports LAN or remote 4-digit PeerJS room play. Host settings sync automatically while each player keeps their own local profile.',
+   title: '📡 P2P 8-Digit Room Multiplayer',
+   desc: 'Supports LAN or remote 8-digit PeerJS room play. Host settings sync automatically while each player keeps their own local profile.',
    nick: 'Your Name:',
    seatTitle: '💺 Choose Seat Wind (Auto-checked):',
    seatCur: (w) => `Current Seat: ${w}`,
    seatSelected: (w) => `${w} (You)`,
    seatOccupied: (w) => `${w} (Taken)`,
    hostTitle: '🏠 Host a Room',
-   hostDesc: 'Generate a random 4-digit room code to share with friends.',
-   roomCodeLabel: 'Room Code (4-Digit)',
+   hostDesc: 'Generate a random 8-digit room code to share with friends.',
+   roomCodeLabel: 'Room Code (8-Digit)',
    btnCreate: '🎲 Create Room Code',
    joinTitle: '🤝 Join a Room',
-   joinDesc: "Enter the host's 4-digit code to join and sync table settings.",
-   joinPlaceholder: '4-digit code',
+   joinDesc: "Enter the host's 8-digit code to join and sync table settings.",
+   joinPlaceholder: '8-digit code',
    btnJoin: '🚀 Join Room',
    btnDisconnect: '🔌 Disconnect (Back to Offline)',
    statusOffline: 'Status: Offline Single-Player',
@@ -2035,20 +2035,20 @@ const I18N_DICT = {
    btnDone: '完了'
   },
   wifi: {
-   title: '📡 P2P 4桁ルーム通信対戦',
-   desc: '同一LANまたは遠隔での4桁PeerJSルーム対戦に対応（ホストの設定変更は全員に自動同期され、各自の名前とチップは個別に保存されます）。',
+   title: '📡 P2P 8桁ルーム通信対戦',
+   desc: '同一LANまたは遠隔での8桁PeerJSルーム対戦に対応（ホストの設定変更は全員に自動同期され、各自の名前とチップは個別に保存されます）。',
    nick: 'ニックネーム：',
    seatTitle: '💺 座席の選択 (重複自動チェック)：',
    seatCur: (w) => `現在の座席：${w}`,
    seatSelected: (w) => `${w} (選択中)`,
    seatOccupied: (w) => `${w} (満席)`,
    hostTitle: '🏠 ホストとして部屋を作成',
-   hostDesc: '4桁の部屋番号を発行し、友人に共有して対局を開始します。',
-   roomCodeLabel: '部屋番号 (4桁)',
+   hostDesc: '8桁の部屋番号を発行し、友人に共有して対局を開始します。',
+   roomCodeLabel: '部屋番号 (8桁)',
    btnCreate: '🎲 部屋番号をランダム発行',
    joinTitle: '🤝 部屋番号を入力して参加',
-   joinDesc: 'ホストの4桁番号を入力して参加（ルールや卓デザインも自動同期）。',
-   joinPlaceholder: '4桁の番号',
+   joinDesc: 'ホストの8桁番号を入力して参加（ルールや卓デザインも自動同期）。',
+   joinPlaceholder: '8桁の番号',
    btnJoin: '🚀 部屋に参加',
    btnDisconnect: '🔌 通信を切断 (オフラインに戻る)',
    statusOffline: 'ステータス：オフラインモード',
@@ -5484,7 +5484,7 @@ function setDiscardPopupOption(show) {
 function openRulesModal() { document.getElementById('rules-modal').classList.remove('hidden'); }
 function closeRulesModal() { document.getElementById('rules-modal').classList.add('hidden'); }
 
-// ==================== 19. PeerJS 4 碼房號連線對戰與安全防護 (防 DDoS + 隱藏真實 IP) ====================
+// ==================== 19. PeerJS 8 碼房號連線對戰與安全防護 (防 DDoS + 隱藏真實 IP) ====================
 let netMode = 'offline';
 let peerInstance = null;
 let hostConnections = [];
@@ -5496,7 +5496,7 @@ const P2P_SECURITY = {
  RATE_LIMIT_WINDOW_MS: 1000,     // 1 秒滑動視窗
  MAX_MSGS_PER_WINDOW: 18,        // 每位玩家每秒最多 18 個合法指令
  MAX_CONCURRENT_CONNS: 3,        // 房主最多允許 3 個連線 (連同房主共 4 人)
- MAX_JOIN_ATTEMPTS_PER_MIN: 8,   // 防止暴力窮舉 4 碼房號
+ MAX_JOIN_ATTEMPTS_PER_MIN: 8,   // 防止暴力窮舉 8 碼房號
  AUTH_CHALLENGE_TIMEOUT_MS: 5000,// 連線後 5 秒內必須完成握手驗證
  rateTrackers: new Map(),
  joinAttemptTimestamps: [],
