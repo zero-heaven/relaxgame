@@ -520,7 +520,7 @@
  <div class="bg-stone-950/70 rounded-2xl p-3.5 border border-emerald-500/30 space-y-3">
  <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
  <div>
- <div class="text-xs text-amber-100/80">房主開局（自動生成 8 碼房號）</div>
+ <div class="text-xs text-amber-100/80">房主開局（自動生成 8 碼房號（前4碼隨機 + 後4碼24小時制時間 HHMM））</div>
  <div id="hostRoomCodeDisplay" class="font-mono text-2xl font-black text-emerald-400 tracking-widest mt-0.5">--------</div>
  </div>
  <button onclick="createWifiRoom()" class="gold-btn px-4 py-2 rounded-xl font-bold text-xs sm:text-sm text-white shrink-0">
@@ -2451,12 +2451,8 @@
  }
  };
 
-     function generate8DigitCode() {
-      const now = new Date();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const datePart = mm + dd; // 4 digits (e.g. "1205")
-      
+     function generateHybridRoomCode() {
+      // First 4 digits random (secure cryptographic random if available)
       let randPart = '';
       if (window.crypto && window.crypto.getRandomValues) {
         const arr = new Uint32Array(1);
@@ -2465,7 +2461,14 @@
       } else {
         randPart = String(Math.floor(1000 + Math.random() * 9000));
       }
-      return datePart + randPart; // Total 8 digits
+      
+      // Last 4 digits 24-hour time (HHMM)
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      const timePart = hh + min; // e.g., "1830"
+      
+      return randPart + timePart; // Total 8 digits (e.g., "48211830")
     }
 
  function disconnectSignalingServerWhenSeated() {
@@ -2518,7 +2521,7 @@
 
  function createWifiRoom() {
  cleanupPeer();
- const code = generate8DigitCode();
+ const code = generateHybridRoomCode();
  state.roomCode = code;
  state.wifiRole = 'host';
  state.seatOccupied = false;
@@ -2570,7 +2573,7 @@
  function joinWifiRoom() {
  const input = document.getElementById('joinRoomInput').value.trim();
  if (!/^\d{8}$/.test(input)) {
- showToast('請輸入正確的 8 位數字房號');
+ showToast('請輸入正確的 8 位數字房號（前4位隨機 + 後4位HHMM）');
  return;
  }
  cleanupPeer();
