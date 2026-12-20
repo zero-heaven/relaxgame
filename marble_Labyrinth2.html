@@ -379,6 +379,7 @@
     {
       "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
         "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
       }
     }
@@ -408,13 +409,13 @@
   <div class="overlay" id="modal-menu">
     <div class="modal">
       <h1>3D 幻境彈珠迷宮</h1>
-      <p class="subtitle">支援陀螺儀體感傾斜・解鎖 21 大難度與主題迷宮</p>
+      <p class="subtitle">支援陀螺儀體感傾斜・解鎖 36 大難度與主題迷宮</p>
       
       <div class="difficulty-select-bar">
-        <button class="diff-btn active" data-diff="all">全部關卡 (21)</button>
-        <button class="diff-btn" data-diff="easy">初級休閒 (1-7)</button>
-        <button class="diff-btn" data-diff="normal">中級挑戰 (8-14)</button>
-        <button class="diff-btn" data-diff="hard">高級專家 (15-21)</button>
+        <button class="diff-btn active" data-diff="all">全部關卡 (36)</button>
+        <button class="diff-btn" data-diff="easy">初級休閒 (1-12)</button>
+        <button class="diff-btn" data-diff="normal">中級挑戰 (13-24)</button>
+        <button class="diff-btn" data-diff="hard">高級專家 (25-36)</button>
       </div>
 
       <div class="level-grid" id="level-grid"></div>
@@ -485,7 +486,7 @@
   <div class="overlay hidden" id="modal-rank">
     <div class="modal" style="max-width:540px;">
       <h1>🏆 Top 10 榮譽榜</h1>
-      <p class="subtitle">全 21 關最高累計分數紀錄</p>
+      <p class="subtitle">全 36 關最高累計分數紀錄</p>
       <table class="leaderboard-table">
         <thead>
           <tr><th>名次</th><th>玩家名稱</th><th>到達關卡</th><th>總分</th><th>日期</th></tr>
@@ -501,6 +502,7 @@
 
   <script type="module">
     import * as THREE from 'three';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     import * as CANNON from 'cannon-es';
 
     const STORAGE_KEYS = { SETTINGS: 'marble3d_settings_v3', SCORES: 'marble3d_top10_v3' };
@@ -526,7 +528,7 @@
         if (saved && Array.isArray(saved)) return saved;
       } catch (e) {}
       const initial = [
-        { name: '迷宮大師', level: 21, score: 65500, date: '2026-12-05' },
+        { name: '迷宮大師', level: 36, score: 112500, date: '2026-12-05' },
         { name: '體感高手', level: 15, score: 42300, date: '2026-12-05' },
         { name: '銀色閃電', level: 10, score: 28100, date: '2026-12-05' }
       ];
@@ -641,7 +643,7 @@
       {
         id: 1, diff: 'easy', name: '經典核桃木', badge: '關卡 01・初級', desc: '溫潤木質紋理與黃銅邊框，熟悉平衡手感。',
         timeLimit: 60, gravity: -28, friction: 0.35, restitution: 0.45,
-        theme: { bg: 0x1a1410, fog: 0x1a1410, boardColor: 0x6b4423, wallColor: 0xd4af37, ballColor: 0xe2e8f0, ballMetalness: 0.92, ballRoughness: 0.12, goalColor: 0x10b981, trapColor: 0x090503, lightColor: 0xffeedd },
+        theme: { bg: 0x1a1410, fog: 0x1a1410, boardColor: 0x6b4423, wallColor: 0xd4af37, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x10b981, trapColor: 0x050508, lightColor: 0xffeedd },
         start: { x: -5.5, z: -5.5 }, goal: { x: 5.5, z: 5.5, r: 0.72 },
         traps: [{ x: -2.5, z: -3.5, r: 0.65 }, { x: 1.5, z: -4.5, r: 0.65 }, { x: -4.2, z: 1.5, r: 0.68 }, { x: 0.0, z: 0.0, r: 0.72 }, { x: 3.5, z: 2.0, r: 0.65 }, { x: 1.8, z: 5.2, r: 0.65 }],
         walls: [{ x: -3.5, z: -2.0, w: 4.5, d: 0.4 }, { x: 2.0, z: -2.2, w: 0.4, d: 4.5 }, { x: -1.5, z: 2.8, w: 5.0, d: 0.4 }, { x: 4.2, z: 3.5, w: 0.4, d: 3.2 }]
@@ -649,7 +651,7 @@
       {
         id: 2, diff: 'easy', name: '晨光白橡木', badge: '關卡 02・初級', desc: '明亮淺色橡木，寬敞通道適合新手熱身。',
         timeLimit: 65, gravity: -28, friction: 0.32, restitution: 0.48,
-        theme: { bg: 0x181a1b, fog: 0x181a1b, boardColor: 0xc4a482, wallColor: 0xf59e0b, ballColor: 0x38bdf8, ballMetalness: 0.85, ballRoughness: 0.15, goalColor: 0x10b981, trapColor: 0x111111, lightColor: 0xfffbeb },
+        theme: { bg: 0x181a1b, fog: 0x181a1b, boardColor: 0xc4a482, wallColor: 0xf59e0b, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x10b981, trapColor: 0x050508, lightColor: 0xfffbeb },
         start: { x: -5.5, z: 5.5 }, goal: { x: 5.5, z: -5.5, r: 0.72 },
         traps: [{ x: -3.0, z: 3.0, r: 0.65 }, { x: 0.0, z: 2.5, r: 0.65 }, { x: 3.5, z: 3.8, r: 0.65 }, { x: -2.5, z: -1.5, r: 0.65 }, { x: 2.0, z: -2.5, r: 0.65 }],
         walls: [{ x: -2.5, z: 1.5, w: 4.0, d: 0.4 }, { x: 2.5, z: 1.5, w: 0.4, d: 4.0 }, { x: 0.0, z: -2.5, w: 5.0, d: 0.4 }]
@@ -657,7 +659,7 @@
       {
         id: 3, diff: 'easy', name: '青苔石階', badge: '關卡 03・初級', desc: '古樸青石與柔和陷阱，考驗直線推進。',
         timeLimit: 65, gravity: -29, friction: 0.3, restitution: 0.5,
-        theme: { bg: 0x081210, fog: 0x081210, boardColor: 0x1e293b, wallColor: 0x10b981, ballColor: 0xfacc15, ballMetalness: 0.8, ballRoughness: 0.2, goalColor: 0x38bdf8, trapColor: 0x030712, lightColor: 0xd1fae5 },
+        theme: { bg: 0x081210, fog: 0x081210, boardColor: 0x1e293b, wallColor: 0x10b981, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x38bdf8, trapColor: 0x050508, lightColor: 0xd1fae5 },
         start: { x: 0.0, z: -5.5 }, goal: { x: 0.0, z: 5.5, r: 0.72 },
         traps: [{ x: -2.2, z: -3.0, r: 0.68 }, { x: 2.2, z: -3.0, r: 0.68 }, { x: 0.0, z: 0.0, r: 0.75 }, { x: -2.2, z: 3.0, r: 0.68 }, { x: 2.2, z: 3.0, r: 0.68 }],
         walls: [{ x: -2.5, z: -1.5, w: 3.5, d: 0.4 }, { x: 2.5, z: -1.5, w: 3.5, d: 0.4 }, { x: 0.0, z: 2.0, w: 4.5, d: 0.4 }]
@@ -665,7 +667,7 @@
       {
         id: 4, diff: 'easy', name: '春日花園', badge: '關卡 04・初級', desc: '翠綠草皮與溫暖陽光，輕鬆愉快的花園迷宮。',
         timeLimit: 70, gravity: -28, friction: 0.35, restitution: 0.45,
-        theme: { bg: 0x0e1a12, fog: 0x0e1a12, boardColor: 0x15803d, wallColor: 0xf472b6, ballColor: 0xffffff, ballMetalness: 0.85, ballRoughness: 0.15, goalColor: 0xfacc15, trapColor: 0x051007, lightColor: 0xfef08a },
+        theme: { bg: 0x0e1a12, fog: 0x0e1a12, boardColor: 0x15803d, wallColor: 0xf472b6, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xfacc15, trapColor: 0x050508, lightColor: 0xfef08a },
         start: { x: -5.5, z: -5.5 }, goal: { x: 5.5, z: 5.5, r: 0.72 },
         traps: [{ x: -3.5, z: -2.0, r: 0.65 }, { x: 0.0, z: -4.0, r: 0.65 }, { x: 3.5, z: -1.0, r: 0.65 }, { x: -2.0, z: 2.5, r: 0.65 }, { x: 2.5, z: 3.5, r: 0.65 }],
         walls: [{ x: -2.0, z: -2.8, w: 4.2, d: 0.4 }, { x: 2.2, z: 1.5, w: 0.4, d: 4.2 }, { x: -1.5, z: 4.0, w: 4.0, d: 0.4 }]
@@ -673,7 +675,7 @@
       {
         id: 5, diff: 'easy', name: '晨霧竹林', badge: '關卡 05・初級', desc: '竹節交錯排列，步步為營尋找出口。',
         timeLimit: 70, gravity: -29, friction: 0.33, restitution: 0.48,
-        theme: { bg: 0x09140f, fog: 0x09140f, boardColor: 0x166534, wallColor: 0x86efac, ballColor: 0xfb923c, ballMetalness: 0.88, ballRoughness: 0.12, goalColor: 0x38bdf8, trapColor: 0x020805, lightColor: 0xf0fdf4 },
+        theme: { bg: 0x09140f, fog: 0x09140f, boardColor: 0x166534, wallColor: 0x86efac, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x38bdf8, trapColor: 0x050508, lightColor: 0xf0fdf4 },
         start: { x: 5.5, z: -5.5 }, goal: { x: -5.5, z: 5.5, r: 0.72 },
         traps: [{ x: 3.0, z: -3.0, r: 0.65 }, { x: 0.0, z: -1.5, r: 0.68 }, { x: -3.0, z: -3.5, r: 0.65 }, { x: 2.5, z: 2.5, r: 0.65 }, { x: -2.5, z: 1.5, r: 0.65 }],
         walls: [{ x: 1.5, z: -3.0, w: 0.4, d: 4.0 }, { x: -1.5, z: 0.0, w: 4.5, d: 0.4 }, { x: 2.0, z: 3.5, w: 4.0, d: 0.4 }]
@@ -681,134 +683,250 @@
       {
         id: 6, diff: 'easy', name: '琥珀流金', badge: '關卡 06・初級', desc: '金色琥珀底板，溫暖耀眼的經典初級關卡。',
         timeLimit: 70, gravity: -28, friction: 0.35, restitution: 0.5,
-        theme: { bg: 0x1a1205, fog: 0x1a1205, boardColor: 0x92400e, wallColor: 0xfde047, ballColor: 0xffffff, ballMetalness: 0.9, ballRoughness: 0.1, goalColor: 0x10b981, trapColor: 0x0d0801, lightColor: 0xfef08a },
+        theme: { bg: 0x1a1205, fog: 0x1a1205, boardColor: 0x92400e, wallColor: 0xfde047, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x10b981, trapColor: 0x050508, lightColor: 0xfef08a },
         start: { x: -5.5, z: 0.0 }, goal: { x: 5.5, z: 0.0, r: 0.72 },
         traps: [{ x: -3.0, z: -3.0, r: 0.65 }, { x: -3.0, z: 3.0, r: 0.65 }, { x: 0.0, z: 0.0, r: 0.72 }, { x: 3.0, z: -3.0, r: 0.65 }, { x: 3.0, z: 3.0, r: 0.65 }],
         walls: [{ x: -2.0, z: -2.0, w: 0.4, d: 3.5 }, { x: -2.0, z: 2.0, w: 0.4, d: 3.5 }, { x: 2.0, z: -2.0, w: 0.4, d: 3.5 }, { x: 2.0, z: 2.0, w: 0.4, d: 3.5 }]
       },
       {
-        id: 7, diff: 'easy', name: '初級試煉場', badge: '關卡 07・初級結業', desc: '初級階段綜合考驗，平穩通過即可畢業。',
+        id: 7, diff: 'easy', name: '初級試煉場', badge: '關卡 07・初級', desc: '初級階段綜合考驗，平穩通過即可畢業。',
         timeLimit: 75, gravity: -29, friction: 0.34, restitution: 0.48,
-        theme: { bg: 0x11141c, fog: 0x11141c, boardColor: 0x334155, wallColor: 0x38bdf8, ballColor: 0xfacc15, ballMetalness: 0.9, ballRoughness: 0.1, goalColor: 0x22c55e, trapColor: 0x05070a, lightColor: 0xe0f2fe },
+        theme: { bg: 0x11141c, fog: 0x11141c, boardColor: 0x334155, wallColor: 0x38bdf8, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x22c55e, trapColor: 0x050508, lightColor: 0xe0f2fe },
         start: { x: -5.5, z: -5.5 }, goal: { x: 5.5, z: 5.5, r: 0.72 },
         traps: [{ x: -2.5, z: -2.5, r: 0.65 }, { x: 2.5, z: -2.5, r: 0.65 }, { x: 0.0, z: 0.0, r: 0.72 }, { x: -2.5, z: 2.5, r: 0.65 }, { x: 2.5, z: 2.5, r: 0.65 }, { x: 0.0, z: -4.5, r: 0.65 }],
         walls: [{ x: -3.0, z: 0.0, w: 0.4, d: 5.0 }, { x: 3.0, z: 0.0, w: 0.4, d: 5.0 }, { x: 0.0, z: -3.0, w: 4.0, d: 0.4 }]
       },
-
-      // 中級挑戰 (8 - 14)
       {
-        id: 8, diff: 'normal', name: '賽博霓虹', badge: '關卡 08・中級', desc: '高反光黑曜石基板與雷射光牆，考驗精準走位。',
+        id: 8, diff: 'easy', name: '楓葉大道', badge: '關卡 08・初級', desc: '秋日楓紅與平緩轉角，享受寧靜木質迷宮。',
+        timeLimit: 75, gravity: -28, friction: 0.34, restitution: 0.46,
+        theme: { bg: 0x24120b, fog: 0x24120b, boardColor: 0x9a3412, wallColor: 0xfbbf24, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x10b981, trapColor: 0x050508, lightColor: 0xffedd5 },
+        start: { x: 5.5, z: -5.5 }, goal: { x: -5.5, z: 5.5, r: 0.72 },
+        traps: [{ x: 3.5, z: -2.5, r: 0.65 }, { x: 4.5, z: 1.5, r: 0.65 }, { x: -1.5, z: -4.2, r: 0.68 }, { x: -0.0, z: 0.0, r: 0.72 }, { x: -2.0, z: 3.5, r: 0.65 }, { x: -5.2, z: 1.8, r: 0.65 }],
+        walls: [{ x: 2.0, z: -3.5, w: 0.4, d: 4.5 }, { x: 2.2, z: 2.0, w: 4.5, d: 0.4 }, { x: -2.8, z: -1.5, w: 0.4, d: 5.0 }, { x: -3.5, z: 4.2, w: 3.2, d: 0.4 }]
+      },
+      {
+        id: 9, diff: 'easy', name: '薰衣草田', badge: '關卡 09・初級', desc: '淡雅紫調與寬闊走道，適合放鬆平衡感。',
+        timeLimit: 76, gravity: -28, friction: 0.34, restitution: 0.46,
+        theme: { bg: 0x141022, fog: 0x141022, boardColor: 0x6d28d9, wallColor: 0xe9d5ff, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x34d399, trapColor: 0x050508, lightColor: 0xf3e8ff },
+        start: { x: -5.5, z: -5.5 }, goal: { x: 5.5, z: 5.5, r: 0.72 },
+        traps: [{ x: -3.0, z: -3.0, r: 0.65 }, { x: -2.5, z: 0.0, r: 0.65 }, { x: -3.8, z: 3.5, r: 0.65 }, { x: 1.5, z: -2.5, r: 0.65 }, { x: 2.5, z: 2.0, r: 0.65 }],
+        walls: [{ x: -1.5, z: -2.5, w: 0.4, d: 4.0 }, { x: -1.5, z: 2.5, w: 4.0, d: 0.4 }, { x: 2.5, z: 0.0, w: 0.4, d: 5.0 }]
+      },
+      {
+        id: 10, diff: 'easy', name: '海鹽砂灘', badge: '關卡 10・初級', desc: '柔和沙色底板與清爽海風，節奏輕鬆。',
+        timeLimit: 77, gravity: -28, friction: 0.34, restitution: 0.46,
+        theme: { bg: 0x1a1914, fog: 0x1a1914, boardColor: 0xd6c7a1, wallColor: 0x0284c7, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xfacc15, trapColor: 0x050508, lightColor: 0xfefce8 },
+        start: { x: 5.5, z: 0.0 }, goal: { x: -5.5, z: 0.0, r: 0.72 },
+        traps: [{ x: 3.0, z: -2.2, r: 0.68 }, { x: 3.0, z: 2.2, r: 0.68 }, { x: -0.0, z: 0.0, r: 0.75 }, { x: -3.0, z: -2.2, r: 0.68 }, { x: -3.0, z: 2.2, r: 0.68 }],
+        walls: [{ x: 1.5, z: -2.5, w: 0.4, d: 3.5 }, { x: 1.5, z: 2.5, w: 0.4, d: 3.5 }, { x: -2.0, z: 0.0, w: 0.4, d: 4.5 }]
+      },
+      {
+        id: 11, diff: 'easy', name: '櫻花庭院', badge: '關卡 11・初級', desc: '粉嫩櫻木與低壓陷阱，新手也能順暢通關。',
+        timeLimit: 78, gravity: -28, friction: 0.34, restitution: 0.46,
+        theme: { bg: 0x1f1118, fog: 0x1f1118, boardColor: 0x9d174d, wallColor: 0xfbcfe8, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x4ade80, trapColor: 0x050508, lightColor: 0xffe4e6 },
+        start: { x: 5.5, z: -5.5 }, goal: { x: -5.5, z: 5.5, r: 0.72 },
+        traps: [{ x: 2.0, z: -3.5, r: 0.65 }, { x: 4.0, z: 0.0, r: 0.65 }, { x: 1.0, z: 3.5, r: 0.65 }, { x: -2.5, z: -2.0, r: 0.65 }, { x: -3.5, z: 2.5, r: 0.65 }],
+        walls: [{ x: 2.8, z: -2.0, w: 0.4, d: 4.2 }, { x: -1.5, z: 2.2, w: 4.2, d: 0.4 }, { x: -4.0, z: -1.5, w: 0.4, d: 4.0 }]
+      },
+      {
+        id: 12, diff: 'easy', name: '松針小徑', badge: '關卡 12・初級結業', desc: '深綠松木紋理，訓練穩定微調。',
+        timeLimit: 79, gravity: -28, friction: 0.34, restitution: 0.46,
+        theme: { bg: 0x0a1712, fog: 0x0a1712, boardColor: 0x14532d, wallColor: 0x86efac, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xfbbf24, trapColor: 0x050508, lightColor: 0xdcfce7 },
+        start: { x: 5.5, z: 5.5 }, goal: { x: -5.5, z: -5.5, r: 0.72 },
+        traps: [{ x: 3.0, z: 3.0, r: 0.65 }, { x: 1.5, z: 0.0, r: 0.68 }, { x: 3.5, z: -3.0, r: 0.65 }, { x: -2.5, z: 2.5, r: 0.65 }, { x: -1.5, z: -2.5, r: 0.65 }],
+        walls: [{ x: 3.0, z: 1.5, w: 4.0, d: 0.4 }, { x: -0.0, z: -1.5, w: 0.4, d: 4.5 }, { x: -3.5, z: 2.0, w: 0.4, d: 4.0 }]
+      },
+      {
+        id: 13, diff: 'normal', name: '賽博霓虹', badge: '關卡 13・中級', desc: '高反光黑曜石基板與雷射光牆，考驗精準走位。',
         timeLimit: 65, gravity: -30, friction: 0.25, restitution: 0.65,
-        theme: { bg: 0x070913, fog: 0x070913, boardColor: 0x111827, wallColor: 0x00f0ff, ballColor: 0xff007f, ballMetalness: 0.85, ballRoughness: 0.15, goalColor: 0x00ff88, trapColor: 0x020205, lightColor: 0x00f0ff },
-        start: { x: -5.8, z: 5.8 }, goal: { x: 5.8, z: -5.8, r: 0.70 },
+        theme: { bg: 0x070913, fog: 0x070913, boardColor: 0x111827, wallColor: 0x00f0ff, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x00ff88, trapColor: 0x050508, lightColor: 0x00f0ff },
+        start: { x: -5.8, z: 5.8 }, goal: { x: 5.8, z: -5.8, r: 0.7 },
         traps: [{ x: -3.5, z: 3.8, r: 0.68 }, { x: -5.2, z: 0.5, r: 0.65 }, { x: -1.2, z: 1.2, r: 0.72 }, { x: 1.5, z: -1.5, r: 0.72 }, { x: 4.5, z: 1.5, r: 0.68 }, { x: 0.0, z: -4.8, r: 0.68 }, { x: 3.2, z: -3.8, r: 0.65 }],
         walls: [{ x: -3.5, z: 2.0, w: 0.4, d: 5.0 }, { x: -1.0, z: -1.5, w: 5.2, d: 0.4 }, { x: 2.5, z: 2.8, w: 4.5, d: 0.4 }, { x: 2.2, z: -4.2, w: 0.4, d: 3.5 }]
       },
       {
-        id: 9, diff: 'normal', name: '冰川極地', badge: '關卡 09・中級', desc: '極低摩擦力冰面，請提早反向傾斜減速。',
+        id: 14, diff: 'normal', name: '冰川極地', badge: '關卡 14・中級', desc: '極低摩擦力冰面，請提早反向傾斜減速。',
         timeLimit: 70, gravity: -28, friction: 0.03, restitution: 0.5,
-        theme: { bg: 0x0c1e2c, fog: 0x0c1e2c, boardColor: 0x7dd3fc, wallColor: 0xe0f2fe, ballColor: 0xf97316, ballMetalness: 0.75, ballRoughness: 0.1, goalColor: 0xfacc15, trapColor: 0x04101a, lightColor: 0xe0f2fe },
+        theme: { bg: 0x0c1e2c, fog: 0x0c1e2c, boardColor: 0x7dd3fc, wallColor: 0xe0f2fe, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xfacc15, trapColor: 0x050508, lightColor: 0xe0f2fe },
         start: { x: 0.0, z: -5.8 }, goal: { x: 0.0, z: 5.8, r: 0.72 },
-        traps: [{ x: -2.5, z: -3.5, r: 0.68 }, { x: 2.5, z: -3.5, r: 0.68 }, { x: 0.0, z: -1.2, r: 0.75 }, { x: -4.5, z: 0.5, r: 0.70 }, { x: 4.5, z: 0.5, r: 0.70 }, { x: -2.2, z: 3.2, r: 0.68 }, { x: 2.2, z: 3.2, r: 0.68 }],
+        traps: [{ x: -2.5, z: -3.5, r: 0.68 }, { x: 2.5, z: -3.5, r: 0.68 }, { x: 0.0, z: -1.2, r: 0.75 }, { x: -4.5, z: 0.5, r: 0.7 }, { x: 4.5, z: 0.5, r: 0.7 }, { x: -2.2, z: 3.2, r: 0.68 }, { x: 2.2, z: 3.2, r: 0.68 }],
         walls: [{ x: -3.2, z: -1.8, w: 3.2, d: 0.4 }, { x: 3.2, z: -1.8, w: 3.2, d: 0.4 }, { x: 0.0, z: 1.6, w: 4.6, d: 0.4 }, { x: -4.2, z: 4.2, w: 0.4, d: 3.2 }, { x: 4.2, z: 4.2, w: 0.4, d: 3.2 }]
       },
       {
-        id: 10, diff: 'normal', name: '翡翠神廟', badge: '關卡 10・中級', desc: '青玉石板與曲折迴廊，需要穩健節奏穿越。',
+        id: 15, diff: 'normal', name: '翡翠神廟', badge: '關卡 15・中級', desc: '青玉石板與曲折迴廊，需要穩健節奏穿越。',
         timeLimit: 80, gravity: -29, friction: 0.32, restitution: 0.42,
-        theme: { bg: 0x061a14, fog: 0x061a14, boardColor: 0x134e4a, wallColor: 0x34d399, ballColor: 0xfde047, ballMetalness: 0.88, ballRoughness: 0.14, goalColor: 0x22d3ee, trapColor: 0x020c09, lightColor: 0xa7f3d0 },
+        theme: { bg: 0x061a14, fog: 0x061a14, boardColor: 0x134e4a, wallColor: 0x34d399, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x22d3ee, trapColor: 0x050508, lightColor: 0xa7f3d0 },
         start: { x: -5.6, z: 5.6 }, goal: { x: 5.6, z: 5.6, r: 0.68 },
-        traps: [{ x: -3.8, z: 2.8, r: 0.66 }, { x: -1.5, z: 4.8, r: 0.66 }, { x: -1.5, z: -1.0, r: 0.70 }, { x: 1.5, z: 1.5, r: 0.70 }, { x: 3.8, z: -2.5, r: 0.68 }, { x: 2.2, z: 4.5, r: 0.66 }],
+        traps: [{ x: -3.8, z: 2.8, r: 0.66 }, { x: -1.5, z: 4.8, r: 0.66 }, { x: -1.5, z: -1.0, r: 0.7 }, { x: 1.5, z: 1.5, r: 0.7 }, { x: 3.8, z: -2.5, r: 0.68 }, { x: 2.2, z: 4.5, r: 0.66 }],
         walls: [{ x: -3.0, z: 3.8, w: 0.4, d: 4.2 }, { x: -0.5, z: 1.6, w: 4.8, d: 0.4 }, { x: 1.8, z: -2.2, w: 0.4, d: 5.0 }, { x: 3.8, z: 2.2, w: 3.8, d: 0.4 }]
       },
       {
-        id: 11, diff: 'normal', name: '紫晶幻境', badge: '關卡 11・中級', desc: '雙螺旋屏障與跳躍節奏，考驗瞬間煞車。',
+        id: 16, diff: 'normal', name: '紫晶幻境', badge: '關卡 16・中級', desc: '雙螺旋屏障與跳躍節奏，考驗瞬間煞車。',
         timeLimit: 85, gravity: -31, friction: 0.22, restitution: 0.62,
-        theme: { bg: 0x140724, fog: 0x140724, boardColor: 0x3b0764, wallColor: 0xe879f9, ballColor: 0x38bdf8, ballMetalness: 0.92, ballRoughness: 0.1, goalColor: 0x4ade80, trapColor: 0x070112, lightColor: 0xf5d0fe },
+        theme: { bg: 0x140724, fog: 0x140724, boardColor: 0x3b0764, wallColor: 0xe879f9, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x4ade80, trapColor: 0x050508, lightColor: 0xf5d0fe },
         start: { x: 5.6, z: -5.6 }, goal: { x: -5.6, z: 5.6, r: 0.68 },
         traps: [{ x: 3.0, z: -3.2, r: 0.68 }, { x: 0.5, z: -5.0, r: 0.68 }, { x: 2.5, z: 1.2, r: 0.72 }, { x: 0.0, z: 0.0, r: 0.74 }, { x: -2.5, z: -1.2, r: 0.72 }, { x: -1.0, z: 4.2, r: 0.68 }, { x: -4.5, z: 2.0, r: 0.68 }],
         walls: [{ x: 2.8, z: -1.2, w: 4.0, d: 0.4 }, { x: 0.0, z: -2.8, w: 0.4, d: 3.8 }, { x: -2.8, z: 1.2, w: 4.0, d: 0.4 }, { x: 0.0, z: 2.8, w: 0.4, d: 3.8 }]
       },
       {
-        id: 12, diff: 'normal', name: '風暴海灣', badge: '關卡 12・中級', desc: '海藍色鋼製迷宮，強烈離心力與急彎挑戰。',
+        id: 17, diff: 'normal', name: '風暴海灣', badge: '關卡 17・中級', desc: '海藍色鋼製迷宮，強烈離心力與急彎挑戰。',
         timeLimit: 75, gravity: -30, friction: 0.3, restitution: 0.52,
-        theme: { bg: 0x04111e, fog: 0x04111e, boardColor: 0x0369a1, wallColor: 0x38bdf8, ballColor: 0xfacc15, ballMetalness: 0.92, ballRoughness: 0.1, goalColor: 0x4ade80, trapColor: 0x02060d, lightColor: 0xbae6fd },
-        start: { x: -5.5, z: -5.5 }, goal: { x: 5.5, z: 5.5, r: 0.70 },
+        theme: { bg: 0x04111e, fog: 0x04111e, boardColor: 0x0369a1, wallColor: 0x38bdf8, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x4ade80, trapColor: 0x050508, lightColor: 0xbae6fd },
+        start: { x: -5.5, z: -5.5 }, goal: { x: 5.5, z: 5.5, r: 0.7 },
         traps: [{ x: -3.0, z: -1.5, r: 0.68 }, { x: 0.0, z: -4.0, r: 0.68 }, { x: 3.5, z: -2.0, r: 0.68 }, { x: -2.5, z: 3.0, r: 0.68 }, { x: 2.0, z: 3.5, r: 0.68 }],
         walls: [{ x: -2.2, z: -2.0, w: 4.5, d: 0.4 }, { x: 2.2, z: 0.5, w: 0.4, d: 4.5 }, { x: -1.0, z: 3.8, w: 4.0, d: 0.4 }]
       },
       {
-        id: 13, diff: 'normal', name: '黃銅鐘錶', badge: '關卡 13・中級', desc: '精密齒輪組與黃銅質感，步步精準。',
+        id: 18, diff: 'normal', name: '黃銅鐘錶', badge: '關卡 18・中級', desc: '精密齒輪組與黃銅質感，步步精準。',
         timeLimit: 75, gravity: -29, friction: 0.32, restitution: 0.5,
-        theme: { bg: 0x1c1408, fog: 0x1c1408, boardColor: 0x854d0e, wallColor: 0xfef08a, ballColor: 0xe2e8f0, ballMetalness: 0.95, ballRoughness: 0.08, goalColor: 0x38bdf8, trapColor: 0x090602, lightColor: 0xfef9c3 },
-        start: { x: 5.5, z: -5.5 }, goal: { x: -5.5, z: 5.5, r: 0.70 },
+        theme: { bg: 0x1c1408, fog: 0x1c1408, boardColor: 0x854d0e, wallColor: 0xfef08a, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x38bdf8, trapColor: 0x050508, lightColor: 0xfef9c3 },
+        start: { x: 5.5, z: -5.5 }, goal: { x: -5.5, z: 5.5, r: 0.7 },
         traps: [{ x: 3.0, z: -3.0, r: 0.65 }, { x: 0.0, z: -3.5, r: 0.68 }, { x: -3.5, z: -1.0, r: 0.65 }, { x: 2.0, z: 2.0, r: 0.68 }, { x: -2.5, z: 3.5, r: 0.65 }],
         walls: [{ x: 2.0, z: -2.5, w: 0.4, d: 4.5 }, { x: -1.5, z: 1.5, w: 5.0, d: 0.4 }, { x: 2.5, z: 3.0, w: 3.5, d: 0.4 }]
       },
       {
-        id: 14, diff: 'normal', name: '中級魔王關', badge: '關卡 14・中級結業', desc: '中級實力總檢定，錯綜複雜的通路設計。',
+        id: 19, diff: 'normal', name: '中級魔王關', badge: '關卡 19・中級', desc: '中級實力總檢定，錯綜複雜的通路設計。',
         timeLimit: 80, gravity: -31, friction: 0.28, restitution: 0.52,
-        theme: { bg: 0x150d1a, fog: 0x150d1a, boardColor: 0x581c87, wallColor: 0xd8b4fe, ballColor: 0x34d399, ballMetalness: 0.94, ballRoughness: 0.08, goalColor: 0xfacc15, trapColor: 0x050208, lightColor: 0xf3e8ff },
+        theme: { bg: 0x150d1a, fog: 0x150d1a, boardColor: 0x581c87, wallColor: 0xd8b4fe, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xfacc15, trapColor: 0x050508, lightColor: 0xf3e8ff },
         start: { x: -5.5, z: 0.0 }, goal: { x: 5.5, z: 0.0, r: 0.68 },
-        traps: [{ x: -3.0, z: -3.0, r: 0.66 }, { x: -3.0, z: 3.0, r: 0.66 }, { x: 0.0, z: -1.5, r: 0.70 }, { x: 0.0, z: 1.5, r: 0.70 }, { x: 3.0, z: -3.0, r: 0.66 }, { x: 3.0, z: 3.0, r: 0.66 }],
+        traps: [{ x: -3.0, z: -3.0, r: 0.66 }, { x: -3.0, z: 3.0, r: 0.66 }, { x: 0.0, z: -1.5, r: 0.7 }, { x: 0.0, z: 1.5, r: 0.7 }, { x: 3.0, z: -3.0, r: 0.66 }, { x: 3.0, z: 3.0, r: 0.66 }],
         walls: [{ x: -2.0, z: 0.0, w: 0.4, d: 6.0 }, { x: 2.0, z: 0.0, w: 0.4, d: 6.0 }, { x: 0.0, z: -3.5, w: 4.0, d: 0.4 }]
       },
-
-      // 高級專家 (15 - 21)
       {
-        id: 15, diff: 'hard', name: '熔岩地心', badge: '關卡 15・高級', desc: '炙熱火山岩與密集深淵陷阱，容錯率極低。',
+        id: 20, diff: 'normal', name: '鈦金工坊', badge: '關卡 20・中級', desc: '拉絲鈦灰底板與中速彎道，考驗路線規劃。',
+        timeLimit: 82, gravity: -30, friction: 0.26, restitution: 0.56,
+        theme: { bg: 0x111318, fog: 0x111318, boardColor: 0x475569, wallColor: 0x38bdf8, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xfacc15, trapColor: 0x050508, lightColor: 0xe2e8f0 },
+        start: { x: 5.8, z: 5.8 }, goal: { x: -5.8, z: -5.8, r: 0.7 },
+        traps: [{ x: 3.5, z: 3.8, r: 0.68 }, { x: 5.2, z: 0.5, r: 0.65 }, { x: 1.2, z: 1.2, r: 0.72 }, { x: -1.5, z: -1.5, r: 0.72 }, { x: -4.5, z: 1.5, r: 0.68 }, { x: -0.0, z: -4.8, r: 0.68 }, { x: -3.2, z: -3.8, r: 0.65 }],
+        walls: [{ x: 3.5, z: 2.0, w: 0.4, d: 5.0 }, { x: 1.0, z: -1.5, w: 5.2, d: 0.4 }, { x: -2.5, z: 2.8, w: 4.5, d: 0.4 }, { x: -2.2, z: -4.2, w: 0.4, d: 3.5 }]
+      },
+      {
+        id: 21, diff: 'normal', name: '赤陶峽谷', badge: '關卡 21・中級', desc: '紅土岩層與交錯牆體，注意慣性滑行。',
+        timeLimit: 83, gravity: -30, friction: 0.26, restitution: 0.56,
+        theme: { bg: 0x1f100b, fog: 0x1f100b, boardColor: 0x9a3412, wallColor: 0xfdba74, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x2dd4bf, trapColor: 0x050508, lightColor: 0xffedd5 },
+        start: { x: -0.0, z: -5.8 }, goal: { x: -0.0, z: 5.8, r: 0.72 },
+        traps: [{ x: 2.5, z: -3.5, r: 0.68 }, { x: -2.5, z: -3.5, r: 0.68 }, { x: -0.0, z: -1.2, r: 0.75 }, { x: 4.5, z: 0.5, r: 0.7 }, { x: -4.5, z: 0.5, r: 0.7 }, { x: 2.2, z: 3.2, r: 0.68 }, { x: -2.2, z: 3.2, r: 0.68 }],
+        walls: [{ x: 3.2, z: -1.8, w: 3.2, d: 0.4 }, { x: -3.2, z: -1.8, w: 3.2, d: 0.4 }, { x: -0.0, z: 1.6, w: 4.6, d: 0.4 }, { x: 4.2, z: 4.2, w: 0.4, d: 3.2 }, { x: -4.2, z: 4.2, w: 0.4, d: 3.2 }]
+      },
+      {
+        id: 22, diff: 'normal', name: '極光冰原', badge: '關卡 22・中級', desc: '低摩擦冰面搭配雙側陷阱，提早煞車。',
+        timeLimit: 84, gravity: -30, friction: 0.26, restitution: 0.56,
+        theme: { bg: 0x071924, fog: 0x071924, boardColor: 0x0e7490, wallColor: 0x67e8f9, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xa3e635, trapColor: 0x050508, lightColor: 0xcffafe },
+        start: { x: 5.6, z: 5.6 }, goal: { x: -5.6, z: 5.6, r: 0.68 },
+        traps: [{ x: 3.8, z: 2.8, r: 0.66 }, { x: 1.5, z: 4.8, r: 0.66 }, { x: 1.5, z: -1.0, r: 0.7 }, { x: -1.5, z: 1.5, r: 0.7 }, { x: -3.8, z: -2.5, r: 0.68 }, { x: -2.2, z: 4.5, r: 0.66 }],
+        walls: [{ x: 3.0, z: 3.8, w: 0.4, d: 4.2 }, { x: 0.5, z: 1.6, w: 4.8, d: 0.4 }, { x: -1.8, z: -2.2, w: 0.4, d: 5.0 }, { x: -3.8, z: 2.2, w: 3.8, d: 0.4 }]
+      },
+      {
+        id: 23, diff: 'normal', name: '古銅羅盤', badge: '關卡 23・中級', desc: '復古銅綠與精準轉折，節奏緊湊。',
+        timeLimit: 85, gravity: -30, friction: 0.26, restitution: 0.56,
+        theme: { bg: 0x141714, fog: 0x141714, boardColor: 0x3f6212, wallColor: 0xfef08a, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x38bdf8, trapColor: 0x050508, lightColor: 0xecfccb },
+        start: { x: -5.6, z: -5.6 }, goal: { x: 5.6, z: 5.6, r: 0.68 },
+        traps: [{ x: -3.0, z: -3.2, r: 0.68 }, { x: -0.5, z: -5.0, r: 0.68 }, { x: -2.5, z: 1.2, r: 0.72 }, { x: -0.0, z: 0.0, r: 0.74 }, { x: 2.5, z: -1.2, r: 0.72 }, { x: 1.0, z: 4.2, r: 0.68 }, { x: 4.5, z: 2.0, r: 0.68 }],
+        walls: [{ x: -2.8, z: -1.2, w: 4.0, d: 0.4 }, { x: -0.0, z: -2.8, w: 0.4, d: 3.8 }, { x: 2.8, z: 1.2, w: 4.0, d: 0.4 }, { x: -0.0, z: 2.8, w: 0.4, d: 3.8 }]
+      },
+      {
+        id: 24, diff: 'normal', name: '曜石迴廊', badge: '關卡 24・中級結業', desc: '深色石板與中度彈跳，避免連續碰撞。',
+        timeLimit: 86, gravity: -30, friction: 0.26, restitution: 0.56,
+        theme: { bg: 0x0b0d14, fog: 0x0b0d14, boardColor: 0x1e293b, wallColor: 0xc084fc, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x4ade80, trapColor: 0x050508, lightColor: 0xe9d5ff },
+        start: { x: 5.5, z: -5.5 }, goal: { x: -5.5, z: 5.5, r: 0.7 },
+        traps: [{ x: 3.0, z: -1.5, r: 0.68 }, { x: -0.0, z: -4.0, r: 0.68 }, { x: -3.5, z: -2.0, r: 0.68 }, { x: 2.5, z: 3.0, r: 0.68 }, { x: -2.0, z: 3.5, r: 0.68 }],
+        walls: [{ x: 2.2, z: -2.0, w: 4.5, d: 0.4 }, { x: -2.2, z: 0.5, w: 0.4, d: 4.5 }, { x: 1.0, z: 3.8, w: 4.0, d: 0.4 }]
+      },
+      {
+        id: 25, diff: 'hard', name: '熔岩地心', badge: '關卡 25・高級', desc: '炙熱火山岩與密集深淵陷阱，容錯率極低。',
         timeLimit: 75, gravity: -32, friction: 0.4, restitution: 0.35,
-        theme: { bg: 0x1a0805, fog: 0x1a0805, boardColor: 0x291d1b, wallColor: 0xff4500, ballColor: 0xfef08a, ballMetalness: 0.95, ballRoughness: 0.08, goalColor: 0x38bdf8, trapColor: 0xff2200, lightColor: 0xff7733 },
+        theme: { bg: 0x1a0805, fog: 0x1a0805, boardColor: 0x291d1b, wallColor: 0xff4500, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x38bdf8, trapColor: 0x050508, lightColor: 0xff7733 },
         start: { x: -5.8, z: -5.8 }, goal: { x: 0.0, z: 0.0, r: 0.68 },
         traps: [{ x: -3.2, z: -5.5, r: 0.65 }, { x: 2.0, z: -5.5, r: 0.68 }, { x: 5.5, z: -2.5, r: 0.68 }, { x: 5.5, z: 3.0, r: 0.68 }, { x: 1.5, z: 5.5, r: 0.68 }, { x: -3.5, z: 5.5, r: 0.68 }, { x: -5.5, z: 1.5, r: 0.68 }, { x: -2.4, z: -1.8, r: 0.65 }, { x: 2.4, z: 1.8, r: 0.65 }],
         walls: [{ x: -1.2, z: -3.8, w: 7.5, d: 0.4 }, { x: 3.8, z: 0.2, w: 0.4, d: 7.5 }, { x: -0.5, z: 3.8, w: 7.5, d: 0.4 }, { x: -3.8, z: -0.2, w: 0.4, d: 4.5 }, { x: 0.0, z: -1.8, w: 3.6, d: 0.4 }]
       },
       {
-        id: 16, diff: 'hard', name: '星際太空', badge: '關卡 16・高級', desc: '微重力與高彈性環境，彈珠容易彈跳飛越。',
+        id: 26, diff: 'hard', name: '星際太空', badge: '關卡 26・高級', desc: '微重力與高彈性環境，彈珠容易彈跳飛越。',
         timeLimit: 85, gravity: -14, friction: 0.2, restitution: 0.78,
-        theme: { bg: 0x050312, fog: 0x050312, boardColor: 0x1e1b4b, wallColor: 0xc084fc, ballColor: 0xffffff, ballMetalness: 1.0, ballRoughness: 0.05, goalColor: 0xf43f5e, trapColor: 0x000000, lightColor: 0xd8b4fe },
+        theme: { bg: 0x050312, fog: 0x050312, boardColor: 0x1e1b4b, wallColor: 0xc084fc, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xf43f5e, trapColor: 0x050508, lightColor: 0xd8b4fe },
         start: { x: -5.8, z: 0.0 }, goal: { x: 5.8, z: 0.0, r: 0.68 },
-        traps: [{ x: -3.5, z: -2.2, r: 0.70 }, { x: -3.5, z: 2.2, r: 0.70 }, { x: -1.0, z: -4.8, r: 0.72 }, { x: -1.0, z: 4.8, r: 0.72 }, { x: 0.0, z: 0.0, r: 0.82 }, { x: 2.5, z: -2.6, r: 0.70 }, { x: 2.5, z: 2.6, r: 0.70 }, { x: 4.6, z: -4.5, r: 0.68 }, { x: 4.6, z: 4.5, r: 0.68 }],
+        traps: [{ x: -3.5, z: -2.2, r: 0.7 }, { x: -3.5, z: 2.2, r: 0.7 }, { x: -1.0, z: -4.8, r: 0.72 }, { x: -1.0, z: 4.8, r: 0.72 }, { x: 0.0, z: 0.0, r: 0.82 }, { x: 2.5, z: -2.6, r: 0.7 }, { x: 2.5, z: 2.6, r: 0.7 }, { x: 4.6, z: -4.5, r: 0.68 }, { x: 4.6, z: 4.5, r: 0.68 }],
         walls: [{ x: -2.2, z: 0.0, w: 0.4, d: 3.2 }, { x: 0.0, z: -2.5, w: 3.2, d: 0.4 }, { x: 0.0, z: 2.5, w: 3.2, d: 0.4 }, { x: 3.6, z: 0.0, w: 0.4, d: 3.4 }]
       },
       {
-        id: 17, diff: 'hard', name: '量子核心', badge: '關卡 17・高級', desc: '超高速磁場與量子屏障，極速反應大挑戰。',
+        id: 27, diff: 'hard', name: '量子核心', badge: '關卡 27・高級', desc: '超高速磁場與量子屏障，極速反應大挑戰。',
         timeLimit: 80, gravity: -33, friction: 0.18, restitution: 0.7,
-        theme: { bg: 0x020813, fog: 0x020813, boardColor: 0x0f172a, wallColor: 0x38bdf8, ballColor: 0xf43f5e, ballMetalness: 0.98, ballRoughness: 0.05, goalColor: 0x10b981, trapColor: 0x000000, lightColor: 0x7dd3fc },
+        theme: { bg: 0x020813, fog: 0x020813, boardColor: 0x0f172a, wallColor: 0x38bdf8, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x10b981, trapColor: 0x050508, lightColor: 0x7dd3fc },
         start: { x: -5.8, z: -5.8 }, goal: { x: 5.8, z: 5.8, r: 0.66 },
-        traps: [{ x: -3.5, z: -3.5, r: 0.70 }, { x: 0.0, z: -4.5, r: 0.70 }, { x: 3.5, z: -3.5, r: 0.70 }, { x: -4.5, z: 0.0, r: 0.70 }, { x: 4.5, z: 0.0, r: 0.70 }, { x: -2.5, z: 3.5, r: 0.70 }, { x: 2.5, z: 3.5, r: 0.70 }],
+        traps: [{ x: -3.5, z: -3.5, r: 0.7 }, { x: 0.0, z: -4.5, r: 0.7 }, { x: 3.5, z: -3.5, r: 0.7 }, { x: -4.5, z: 0.0, r: 0.7 }, { x: 4.5, z: 0.0, r: 0.7 }, { x: -2.5, z: 3.5, r: 0.7 }, { x: 2.5, z: 3.5, r: 0.7 }],
         walls: [{ x: -2.5, z: -2.5, w: 4.0, d: 0.4 }, { x: 2.5, z: -2.5, w: 0.4, d: 4.0 }, { x: 0.0, z: 2.5, w: 5.0, d: 0.4 }]
       },
       {
-        id: 18, diff: 'hard', name: '暗影迷陣', badge: '關卡 18・高級', desc: '幽暗深淵與隱蔽陷阱，極度黑暗與壓迫感。',
+        id: 28, diff: 'hard', name: '暗影迷陣', badge: '關卡 28・高級', desc: '幽暗深淵與隱蔽陷阱，極度黑暗與壓迫感。',
         timeLimit: 85, gravity: -33, friction: 0.3, restitution: 0.5,
-        theme: { bg: 0x030305, fog: 0x030305, boardColor: 0x09090b, wallColor: 0xa855f7, ballColor: 0x38bdf8, ballMetalness: 0.95, ballRoughness: 0.08, goalColor: 0xfacc15, trapColor: 0x010102, lightColor: 0xc084fc },
+        theme: { bg: 0x030305, fog: 0x030305, boardColor: 0x09090b, wallColor: 0xa855f7, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xfacc15, trapColor: 0x050508, lightColor: 0xc084fc },
         start: { x: 5.8, z: -5.8 }, goal: { x: -5.8, z: 5.8, r: 0.66 },
-        traps: [{ x: 3.5, z: -3.5, r: 0.68 }, { x: 0.0, z: -2.0, r: 0.70 }, { x: -3.5, z: -4.0, r: 0.68 }, { x: 3.5, z: 1.0, r: 0.68 }, { x: -2.0, z: 3.5, r: 0.68 }, { x: 1.5, z: 4.5, r: 0.68 }],
+        traps: [{ x: 3.5, z: -3.5, r: 0.68 }, { x: 0.0, z: -2.0, r: 0.7 }, { x: -3.5, z: -4.0, r: 0.68 }, { x: 3.5, z: 1.0, r: 0.68 }, { x: -2.0, z: 3.5, r: 0.68 }, { x: 1.5, z: 4.5, r: 0.68 }],
         walls: [{ x: 2.0, z: -2.5, w: 0.4, d: 5.0 }, { x: -2.0, z: 1.0, w: 5.0, d: 0.4 }, { x: 2.5, z: 3.0, w: 4.0, d: 0.4 }]
       },
       {
-        id: 19, diff: 'hard', name: '超弦空間', badge: '關卡 19・高級', desc: '多維交叉通道與極窄路徑，挑戰手眼極限。',
+        id: 29, diff: 'hard', name: '超弦空間', badge: '關卡 29・高級', desc: '多維交叉通道與極窄路徑，挑戰手眼極限。',
         timeLimit: 90, gravity: -34, friction: 0.25, restitution: 0.6,
-        theme: { bg: 0x10051a, fog: 0x10051a, boardColor: 0x4c1d95, wallColor: 0xf43f5e, ballColor: 0x22d3ee, ballMetalness: 0.98, ballRoughness: 0.04, goalColor: 0x4ade80, trapColor: 0x05010a, lightColor: 0xf472b6 },
+        theme: { bg: 0x10051a, fog: 0x10051a, boardColor: 0x4c1d95, wallColor: 0xf43f5e, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x4ade80, trapColor: 0x050508, lightColor: 0xf472b6 },
         start: { x: -5.8, z: 5.8 }, goal: { x: 5.8, z: -5.8, r: 0.65 },
         traps: [{ x: -3.5, z: 3.5, r: 0.68 }, { x: -1.0, z: 4.5, r: 0.68 }, { x: 3.5, z: 2.5, r: 0.68 }, { x: 0.0, z: 0.0, r: 0.74 }, { x: -3.5, z: -2.0, r: 0.68 }, { x: 2.5, z: -3.5, r: 0.68 }],
         walls: [{ x: -2.5, z: 2.5, w: 4.2, d: 0.4 }, { x: 2.0, z: 0.5, w: 0.4, d: 5.0 }, { x: -1.5, z: -3.0, w: 4.5, d: 0.4 }]
       },
       {
-        id: 20, diff: 'hard', name: '終極天梯', badge: '關卡 20・高級', desc: '接近垂直重力與極限狹窄防線，稍有不慎即墜落。',
+        id: 30, diff: 'hard', name: '終極天梯', badge: '關卡 30・高級', desc: '接近垂直重力與極限狹窄防線，稍有不慎即墜落。',
         timeLimit: 95, gravity: -35, friction: 0.22, restitution: 0.55,
-        theme: { bg: 0x1a0505, fog: 0x1a0505, boardColor: 0x450a0a, wallColor: 0xf87171, ballColor: 0xfde047, ballMetalness: 0.98, ballRoughness: 0.05, goalColor: 0x38bdf8, trapColor: 0x050101, lightColor: 0xfca5a5 },
+        theme: { bg: 0x1a0505, fog: 0x1a0505, boardColor: 0x450a0a, wallColor: 0xf87171, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x38bdf8, trapColor: 0x050508, lightColor: 0xfca5a5 },
         start: { x: 0.0, z: -5.8 }, goal: { x: 0.0, z: 5.8, r: 0.65 },
-        traps: [{ x: -2.5, z: -3.5, r: 0.68 }, { x: 2.5, z: -3.5, r: 0.68 }, { x: 0.0, z: -1.5, r: 0.72 }, { x: -3.5, z: 1.5, r: 0.68 }, { x: 3.5, z: 1.5, r: 0.68 }, { x: 0.0, z: 4.0, r: 0.70 }],
+        traps: [{ x: -2.5, z: -3.5, r: 0.68 }, { x: 2.5, z: -3.5, r: 0.68 }, { x: 0.0, z: -1.5, r: 0.72 }, { x: -3.5, z: 1.5, r: 0.68 }, { x: 3.5, z: 1.5, r: 0.68 }, { x: 0.0, z: 4.0, r: 0.7 }],
         walls: [{ x: -2.0, z: -2.5, w: 3.8, d: 0.4 }, { x: 2.0, z: -2.5, w: 3.8, d: 0.4 }, { x: 0.0, z: 0.0, w: 0.4, d: 4.0 }, { x: -2.5, z: 3.0, w: 3.5, d: 0.4 }]
       },
       {
-        id: 21, diff: 'hard', name: '極限深淵・終極魔王', badge: '關卡 21・終極神殿', desc: '全 21 關最終魔王！最強重力、最密陷阱與最高難度考驗。',
+        id: 31, diff: 'hard', name: '極限深淵・終極魔王', badge: '關卡 31・高級', desc: '全 21 關最終魔王！最強重力、最密陷阱與最高難度考驗。',
         timeLimit: 100, gravity: -36, friction: 0.2, restitution: 0.5,
-        theme: { bg: 0x050508, fog: 0x050508, boardColor: 0x0f172a, wallColor: 0x00f0ff, ballColor: 0xff007f, ballMetalness: 1.0, ballRoughness: 0.03, goalColor: 0xffd700, trapColor: 0x000000, lightColor: 0xffffff },
+        theme: { bg: 0x050508, fog: 0x050508, boardColor: 0x0f172a, wallColor: 0x00f0ff, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xffd700, trapColor: 0x050508, lightColor: 0xffffff },
         start: { x: -5.8, z: -5.8 }, goal: { x: 5.8, z: 5.8, r: 0.64 },
-        traps: [{ x: -3.5, z: -4.5, r: 0.66 }, { x: -1.2, z: -2.8, r: 0.68 }, { x: 2.0, z: -4.8, r: 0.66 }, { x: 4.8, z: -2.2, r: 0.68 }, { x: -4.5, z: 0.5, r: 0.68 }, { x: -1.5, z: 1.8, r: 0.70 }, { x: 1.8, z: 1.5, r: 0.68 }, { x: 4.5, z: 3.5, r: 0.66 }, { x: -2.5, z: 5.0, r: 0.66 }, { x: 1.5, z: 5.0, r: 0.66 }, { x: 0.0, z: 0.0, r: 0.75 }],
+        traps: [{ x: -3.5, z: -4.5, r: 0.66 }, { x: -1.2, z: -2.8, r: 0.68 }, { x: 2.0, z: -4.8, r: 0.66 }, { x: 4.8, z: -2.2, r: 0.68 }, { x: -4.5, z: 0.5, r: 0.68 }, { x: -1.5, z: 1.8, r: 0.7 }, { x: 1.8, z: 1.5, r: 0.68 }, { x: 4.5, z: 3.5, r: 0.66 }, { x: -2.5, z: 5.0, r: 0.66 }, { x: 1.5, z: 5.0, r: 0.66 }, { x: 0.0, z: 0.0, r: 0.75 }],
         walls: [{ x: -2.8, z: -1.5, w: 0.4, d: 4.8 }, { x: 0.8, z: -1.5, w: 4.2, d: 0.4 }, { x: 2.8, z: -0.5, w: 0.4, d: 4.8 }, { x: -0.5, z: 3.2, w: 4.8, d: 0.4 }]
+      },
+      {
+        id: 32, diff: 'hard', name: '超新星軌', badge: '關卡 32・高級', desc: '低重力與高彈跳交織，極易飛出軌道。',
+        timeLimit: 92, gravity: -34, friction: 0.21, restitution: 0.62,
+        theme: { bg: 0x12061c, fog: 0x12061c, boardColor: 0x312e81, wallColor: 0xf472b6, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x22d3ee, trapColor: 0x050508, lightColor: 0xf5d0fe },
+        start: { x: -5.8, z: 5.8 }, goal: { x: 0.0, z: -0.0, r: 0.68 },
+        traps: [{ x: -3.2, z: 5.5, r: 0.65 }, { x: 2.0, z: 5.5, r: 0.68 }, { x: 5.5, z: 2.5, r: 0.68 }, { x: 5.5, z: -3.0, r: 0.68 }, { x: 1.5, z: -5.5, r: 0.68 }, { x: -3.5, z: -5.5, r: 0.68 }, { x: -5.5, z: -1.5, r: 0.68 }, { x: -2.4, z: 1.8, r: 0.65 }, { x: 2.4, z: -1.8, r: 0.65 }],
+        walls: [{ x: -1.2, z: 3.8, w: 7.5, d: 0.4 }, { x: 3.8, z: -0.2, w: 0.4, d: 7.5 }, { x: -0.5, z: -3.8, w: 7.5, d: 0.4 }, { x: -3.8, z: 0.2, w: 0.4, d: 4.5 }, { x: 0.0, z: 1.8, w: 3.6, d: 0.4 }]
+      },
+      {
+        id: 33, diff: 'hard', name: '黑曜深淵', badge: '關卡 33・高級', desc: '高重力與密集陷阱，容錯率極低。',
+        timeLimit: 93, gravity: -34, friction: 0.21, restitution: 0.62,
+        theme: { bg: 0x040407, fog: 0x040407, boardColor: 0x09090b, wallColor: 0xf97316, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x38bdf8, trapColor: 0x050508, lightColor: 0xfed7aa },
+        start: { x: -5.8, z: -0.0 }, goal: { x: 5.8, z: -0.0, r: 0.68 },
+        traps: [{ x: -3.5, z: 2.2, r: 0.7 }, { x: -3.5, z: -2.2, r: 0.7 }, { x: -1.0, z: 4.8, r: 0.72 }, { x: -1.0, z: -4.8, r: 0.72 }, { x: 0.0, z: -0.0, r: 0.82 }, { x: 2.5, z: 2.6, r: 0.7 }, { x: 2.5, z: -2.6, r: 0.7 }, { x: 4.6, z: 4.5, r: 0.68 }, { x: 4.6, z: -4.5, r: 0.68 }],
+        walls: [{ x: -2.2, z: -0.0, w: 0.4, d: 3.2 }, { x: 0.0, z: 2.5, w: 3.2, d: 0.4 }, { x: 0.0, z: -2.5, w: 3.2, d: 0.4 }, { x: 3.6, z: -0.0, w: 0.4, d: 3.4 }]
+      },
+      {
+        id: 34, diff: 'hard', name: '電漿矩陣', badge: '關卡 34・高級', desc: '銳利轉角與高速滾動，考驗瞬間反打。',
+        timeLimit: 94, gravity: -34, friction: 0.21, restitution: 0.62,
+        theme: { bg: 0x04121a, fog: 0x04121a, boardColor: 0x0f172a, wallColor: 0x00f0ff, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0xfacc15, trapColor: 0x050508, lightColor: 0xe0f2fe },
+        start: { x: -5.8, z: 5.8 }, goal: { x: 5.8, z: -5.8, r: 0.66 },
+        traps: [{ x: -3.5, z: 3.5, r: 0.7 }, { x: 0.0, z: 4.5, r: 0.7 }, { x: 3.5, z: 3.5, r: 0.7 }, { x: -4.5, z: -0.0, r: 0.7 }, { x: 4.5, z: -0.0, r: 0.7 }, { x: -2.5, z: -3.5, r: 0.7 }, { x: 2.5, z: -3.5, r: 0.7 }],
+        walls: [{ x: -2.5, z: 2.5, w: 4.0, d: 0.4 }, { x: 2.5, z: 2.5, w: 0.4, d: 4.0 }, { x: 0.0, z: -2.5, w: 5.0, d: 0.4 }]
+      },
+      {
+        id: 35, diff: 'hard', name: '血月祭壇', badge: '關卡 35・高級', desc: '暗紅石面與窄道包圍，步步驚心。',
+        timeLimit: 95, gravity: -34, friction: 0.21, restitution: 0.62,
+        theme: { bg: 0x1a0408, fog: 0x1a0408, boardColor: 0x4c0519, wallColor: 0xfb7185, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x34d399, trapColor: 0x050508, lightColor: 0xffe4e6 },
+        start: { x: 5.8, z: 5.8 }, goal: { x: -5.8, z: -5.8, r: 0.66 },
+        traps: [{ x: 3.5, z: 3.5, r: 0.68 }, { x: 0.0, z: 2.0, r: 0.7 }, { x: -3.5, z: 4.0, r: 0.68 }, { x: 3.5, z: -1.0, r: 0.68 }, { x: -2.0, z: -3.5, r: 0.68 }, { x: 1.5, z: -4.5, r: 0.68 }],
+        walls: [{ x: 2.0, z: 2.5, w: 0.4, d: 5.0 }, { x: -2.0, z: -1.0, w: 5.0, d: 0.4 }, { x: 2.5, z: -3.0, w: 4.0, d: 0.4 }]
+      },
+      {
+        id: 36, diff: 'hard', name: '終極奇點・神殿', badge: '關卡 36・終極神殿', desc: '36 關最終試煉！極限重力與深淵迷陣。',
+        timeLimit: 96, gravity: -34, friction: 0.21, restitution: 0.62,
+        theme: { bg: 0x050509, fog: 0x050509, boardColor: 0x111827, wallColor: 0xffd700, ballColor: 0xe2e8f0, ballMetalness: 1.0, ballRoughness: 0.16, goalColor: 0x00f0ff, trapColor: 0x050508, lightColor: 0xffffff },
+        start: { x: -5.8, z: -5.8 }, goal: { x: 5.8, z: 5.8, r: 0.65 },
+        traps: [{ x: -3.5, z: -3.5, r: 0.68 }, { x: -1.0, z: -4.5, r: 0.68 }, { x: 3.5, z: -2.5, r: 0.68 }, { x: 0.0, z: -0.0, r: 0.74 }, { x: -3.5, z: 2.0, r: 0.68 }, { x: 2.5, z: 3.5, r: 0.68 }],
+        walls: [{ x: -2.5, z: -2.5, w: 4.2, d: 0.4 }, { x: 2.0, z: -0.5, w: 0.4, d: 5.0 }, { x: -1.5, z: 3.0, w: 4.5, d: 0.4 }]
       }
     ];
 
@@ -835,8 +953,66 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.18;
     container.appendChild(renderer.domElement);
+
+    function createSilverEnvMap() {
+      const c = document.createElement('canvas');
+      c.width = 1024;
+      c.height = 512;
+      const ctx = c.getContext('2d');
+
+      // Realistic silver bearing-steel studio HDRI (no colored rainbow bands)
+      const grad = ctx.createLinearGradient(0, 0, 0, 512);
+      grad.addColorStop(0.0, '#e2e8f0');
+      grad.addColorStop(0.24, '#94a3b8');
+      grad.addColorStop(0.45, '#27272a');
+      grad.addColorStop(0.50, '#18181b');
+      grad.addColorStop(0.56, '#3f3f46');
+      grad.addColorStop(0.76, '#71717a');
+      grad.addColorStop(1.0, '#27272a');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1024, 512);
+
+      // Soft overhead studio strip lights (neutral white/silver)
+      const drawSoftLight = (cx, cy, rx, ry, alpha) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(rx, ry);
+        const g = ctx.createRadialGradient(0, 0, 0.05, 0, 0, 1);
+        g.addColorStop(0, `rgba(255,255,255,${alpha})`);
+        g.addColorStop(0.6, `rgba(244,244,245,${alpha * 0.45})`);
+        g.addColorStop(1, 'rgba(244,244,245,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      };
+      drawSoftLight(280, 96, 220, 46, 0.92);
+      drawSoftLight(740, 108, 240, 52, 0.85);
+      drawSoftLight(512, 58, 160, 32, 0.72);
+
+      // Subtle dark floor reflection band at bottom hemisphere
+      const floorGrad = ctx.createLinearGradient(0, 310, 0, 512);
+      floorGrad.addColorStop(0, 'rgba(9,9,11,0.15)');
+      floorGrad.addColorStop(0.5, 'rgba(9,9,11,0.72)');
+      floorGrad.addColorStop(1, 'rgba(24,24,27,0.92)');
+      ctx.fillStyle = floorGrad;
+      ctx.fillRect(0, 310, 1024, 202);
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      pmrem.compileEquirectangularShader();
+      const envRT = pmrem.fromEquirectangular(tex);
+      tex.dispose();
+      pmrem.dispose();
+      return envRT.texture;
+    }
+    scene.environment = createSilverEnvMap();
+    scene.environmentIntensity = 1.45;
 
     function applyQualitySettings() {
       if (settings.quality === 'high') {
@@ -852,8 +1028,11 @@
     }
     applyQualitySettings();
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.6);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+    const hemiLight = new THREE.HemisphereLight(0xfff5e6, 0x1a1410, 0.55);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.85);
     dirLight.position.set(8, 22, 10);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.set(2048, 2048);
@@ -861,10 +1040,11 @@
     dirLight.shadow.camera.right = 10;
     dirLight.shadow.camera.top = 10;
     dirLight.shadow.camera.bottom = -10;
+    dirLight.shadow.bias = -0.0004;
     scene.add(dirLight);
 
-    const rimLight = new THREE.PointLight(0x00f0ff, 1.2, 30);
-    rimLight.position.set(-10, 8, -10);
+    const rimLight = new THREE.PointLight(0xdbeafe, 1.2, 32);
+    rimLight.position.set(-10, 10, -10);
     scene.add(rimLight);
 
     const world = new CANNON.World();
@@ -882,27 +1062,144 @@
     let boardBodies = [], ballMesh = null, ballBody = null, goalRingMesh = null;
     let currentDifficultyFilter = 'all';
 
-    function createBoardTexture(baseHex) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 512;
-      canvas.height = 512;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = `#${new THREE.Color(baseHex).getHexString()}`;
-      ctx.fillRect(0, 0, 512, 512);
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      ctx.lineWidth = 2;
-      for (let i = 0; i <= 512; i += 32) {
-        ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 512); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(512, i); ctx.stroke();
+    function createWoodTextures(baseHex = '#6b4423', grainHex = '#3a2210', highlightHex = '#8f5d32') {
+      const size = 512;
+      const colorCanvas = document.createElement('canvas');
+      colorCanvas.width = size;
+      colorCanvas.height = size;
+      const ctx = colorCanvas.getContext('2d');
+
+      const bumpCanvas = document.createElement('canvas');
+      bumpCanvas.width = size;
+      bumpCanvas.height = size;
+      const bctx = bumpCanvas.getContext('2d');
+
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, size, size);
+      bctx.fillStyle = '#808080';
+      bctx.fillRect(0, 0, size, size);
+
+      for (let i = 0; i < 160; i++) {
+        const y = (i / 160) * size;
+        const amp = 3 + Math.random() * 8;
+        const freq = 0.008 + Math.random() * 0.015;
+        const phase = Math.random() * Math.PI * 2;
+        const isDark = Math.random() > 0.35;
+
+        ctx.strokeStyle = isDark ? grainHex : highlightHex;
+        ctx.globalAlpha = 0.14 + Math.random() * 0.22;
+        ctx.lineWidth = 1 + Math.random() * 3.2;
+
+        bctx.strokeStyle = isDark ? '#585858' : '#a8a8a8';
+        bctx.globalAlpha = 0.22;
+        bctx.lineWidth = ctx.lineWidth;
+
+        ctx.beginPath();
+        bctx.beginPath();
+        for (let x = 0; x <= size; x += 8) {
+          const offset = Math.sin(x * freq + phase) * amp + Math.cos(x * 0.025 + i) * 2;
+          if (x === 0) {
+            ctx.moveTo(x, y + offset);
+            bctx.moveTo(x, y + offset);
+          } else {
+            ctx.lineTo(x, y + offset);
+            bctx.lineTo(x, y + offset);
+          }
+        }
+        ctx.stroke();
+        bctx.stroke();
       }
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      return tex;
+      ctx.globalAlpha = 1;
+      bctx.globalAlpha = 1;
+
+      const map = new THREE.CanvasTexture(colorCanvas);
+      map.wrapS = map.wrapT = THREE.RepeatWrapping;
+      map.colorSpace = THREE.SRGBColorSpace;
+
+      const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+      bumpMap.wrapS = bumpMap.wrapT = THREE.RepeatWrapping;
+      return { map, bumpMap };
     }
+
+    function createBoardTexture(baseHex) {
+      const baseColor = new THREE.Color(baseHex);
+      const dark = baseColor.clone().multiplyScalar(0.68);
+      const light = baseColor.clone().lerp(new THREE.Color(0xffffff), 0.14);
+      const { map, bumpMap } = createWoodTextures(
+        `#${baseColor.getHexString()}`,
+        `#${dark.getHexString()}`,
+        `#${light.getHexString()}`
+      );
+      map.repeat.set(1.5, 1.5);
+      bumpMap.repeat.set(1.5, 1.5);
+      return { map, bumpMap };
+    }
+
+    const borderWood = createWoodTextures('#5d371a', '#2e1808', '#8a562d');
+    borderWood.map.repeat.set(2, 1);
+    borderWood.bumpMap.repeat.set(2, 1);
+
+    function getLevelLayout(lvl) {
+      // Deterministic extra traps & distinct layout rotations/mirrors per level
+      const baseTraps = lvl.traps.map(t => ({ ...t }));
+      const baseWalls = lvl.walls.map(w => ({ ...w }));
+      const start = { ...lvl.start };
+      const goal = { ...lvl.goal };
+
+      const extraCandidates = [
+        { x: -4.8, z: -2.8, r: 0.60 },
+        { x: 4.8, z: -2.8, r: 0.60 },
+        { x: -4.8, z: 2.8, r: 0.60 },
+        { x: 4.8, z: 2.8, r: 0.60 },
+        { x: 0.0, z: -5.2, r: 0.58 },
+        { x: 0.0, z: 5.2, r: 0.58 },
+        { x: -2.2, z: 0.0, r: 0.58 },
+        { x: 2.2, z: 0.0, r: 0.58 }
+      ];
+
+      const extraCount = lvl.diff === 'easy' ? 3 : (lvl.diff === 'normal' ? 4 : 5);
+      let added = 0;
+      for (let i = 0; i < extraCandidates.length && added < extraCount; i++) {
+        const cand = extraCandidates[(i + lvl.id * 3) % extraCandidates.length];
+        const farFromStart = Math.hypot(cand.x - start.x, cand.z - start.z) > 2.2;
+        const farFromGoal = Math.hypot(cand.x - goal.x, cand.z - goal.z) > 2.2;
+        const farFromExisting = baseTraps.every(t => Math.hypot(cand.x - t.x, cand.z - t.z) > 1.55);
+        if (farFromStart && farFromGoal && farFromExisting) {
+          baseTraps.push({ ...cand });
+          added++;
+        }
+      }
+
+      // 4 distinct layout modes across levels (0: original, 1: mirror X, 2: mirror Z, 3: 90deg rotate)
+      const mode = (lvl.id - 1) % 4;
+      const transformPt = (pt) => {
+        if (mode === 1) return { ...pt, x: -pt.x };
+        if (mode === 2) return { ...pt, z: -pt.z };
+        if (mode === 3) return { ...pt, x: -pt.z, z: pt.x };
+        return { ...pt };
+      };
+      const transformWall = (w) => {
+        if (mode === 1) return { ...w, x: -w.x };
+        if (mode === 2) return { ...w, z: -w.z };
+        if (mode === 3) return { ...w, x: -w.z, z: w.x, w: w.d, d: w.w };
+        return { ...w };
+      };
+
+      return {
+        start: transformPt(start),
+        goal: transformPt(goal),
+        traps: baseTraps.map(transformPt),
+        walls: baseWalls.map(transformWall),
+        layoutLabel: ['標準格局', '鏡像格局', '縱向翻轉', '旋轉格局'][mode]
+      };
+    }
+
+    let activeLayout = null;
 
     function loadLevel(idx) {
       currentLevelIdx = idx;
       const lvl = LEVELS[idx];
+      activeLayout = getLevelLayout(lvl);
       while (boardGroup.children.length > 0) {
         boardGroup.remove(boardGroup.children[0]);
       }
@@ -912,7 +1209,7 @@
       if (ballBody) world.removeBody(ballBody);
 
       scene.background = new THREE.Color(lvl.theme.bg);
-      scene.fog = new THREE.FogExp2(lvl.theme.fog, 0.022);
+      scene.fog = new THREE.FogExp2(lvl.theme.fog, 0.02);
       dirLight.color.setHex(lvl.theme.lightColor);
       world.gravity.set(0, lvl.gravity, 0);
 
@@ -932,30 +1229,35 @@
       boardShape.closePath();
 
       const goalHole = new THREE.Path();
-      goalHole.absarc(lvl.goal.x, -lvl.goal.z, lvl.goal.r, 0, Math.PI * 2, true);
+      goalHole.absarc(activeLayout.goal.x, -activeLayout.goal.z, activeLayout.goal.r, 0, Math.PI * 2, true);
       boardShape.holes.push(goalHole);
 
-      lvl.traps.forEach(t => {
+      activeLayout.traps.forEach(t => {
         const hole = new THREE.Path();
         hole.absarc(t.x, -t.z, t.r, 0, Math.PI * 2, true);
         boardShape.holes.push(hole);
       });
 
       const boardGeo = new THREE.ExtrudeGeometry(boardShape, {
-        depth: 0.6,
+        depth: 0.72,
         bevelEnabled: true,
-        bevelSegments: 3,
+        bevelSegments: 4,
         steps: 1,
         bevelSize: 0.06,
         bevelThickness: 0.06
       });
       boardGeo.rotateX(-Math.PI / 2);
-      boardGeo.translate(0, -0.6, 0);
+      boardGeo.translate(0, -0.72, 0);
 
-      const boardMesh = new THREE.Mesh(boardGeo, new THREE.MeshStandardMaterial({
-        map: createBoardTexture(lvl.theme.boardColor),
-        roughness: 0.45,
-        metalness: 0.15
+      const boardTextures = createBoardTexture(lvl.theme.boardColor);
+      const boardMesh = new THREE.Mesh(boardGeo, new THREE.MeshPhysicalMaterial({
+        map: boardTextures.map,
+        bumpMap: boardTextures.bumpMap,
+        bumpScale: 0.025,
+        roughness: 0.42,
+        metalness: 0.08,
+        clearcoat: 0.25,
+        clearcoatRoughness: 0.35
       }));
       boardMesh.receiveShadow = true;
       boardGroup.add(boardMesh);
@@ -965,62 +1267,98 @@
       world.addBody(groundBody);
       boardBodies.push(groundBody);
 
+      const baseCabinet = new THREE.Mesh(
+        new THREE.BoxGeometry(boardSize + 1.0, 0.42, boardSize + 1.0),
+        new THREE.MeshStandardMaterial({
+          map: borderWood.map,
+          bumpMap: borderWood.bumpMap,
+          bumpScale: 0.04,
+          color: 0xb88f6d,
+          roughness: 0.58,
+          metalness: 0.05
+        })
+      );
+      baseCabinet.position.set(0, -0.95, 0);
+      baseCabinet.receiveShadow = true;
+      baseCabinet.castShadow = true;
+      boardGroup.add(baseCabinet);
+
       const goalCylinder = new THREE.Mesh(
-        new THREE.CylinderGeometry(lvl.goal.r, lvl.goal.r * 0.85, 0.65, 32, 1, true),
+        new THREE.CylinderGeometry(activeLayout.goal.r, activeLayout.goal.r * 0.85, 0.78, 32, 1, true),
         new THREE.MeshStandardMaterial({ color: lvl.theme.goalColor, emissive: lvl.theme.goalColor, emissiveIntensity: 0.8, side: THREE.BackSide })
       );
-      goalCylinder.position.set(lvl.goal.x, -0.32, lvl.goal.z);
+      goalCylinder.position.set(activeLayout.goal.x, -0.38, activeLayout.goal.z);
       boardGroup.add(goalCylinder);
 
       const goalBottom = new THREE.Mesh(
-        new THREE.CircleGeometry(lvl.goal.r * 0.9, 32),
+        new THREE.CircleGeometry(activeLayout.goal.r * 0.9, 32),
         new THREE.MeshBasicMaterial({ color: lvl.theme.goalColor })
       );
       goalBottom.rotation.x = -Math.PI / 2;
-      goalBottom.position.set(lvl.goal.x, -0.62, lvl.goal.z);
+      goalBottom.position.set(activeLayout.goal.x, -0.72, activeLayout.goal.z);
       boardGroup.add(goalBottom);
 
       goalRingMesh = new THREE.Mesh(
-        new THREE.RingGeometry(lvl.goal.r, lvl.goal.r + 0.16, 32),
+        new THREE.RingGeometry(activeLayout.goal.r, activeLayout.goal.r + 0.16, 32),
         new THREE.MeshBasicMaterial({ color: lvl.theme.goalColor, side: THREE.DoubleSide })
       );
       goalRingMesh.rotation.x = -Math.PI / 2;
-      goalRingMesh.position.set(lvl.goal.x, 0.02, lvl.goal.z);
+      goalRingMesh.position.set(activeLayout.goal.x, 0.025, activeLayout.goal.z);
       boardGroup.add(goalRingMesh);
 
-      lvl.traps.forEach(t => {
+      activeLayout.traps.forEach(t => {
         const trapWall = new THREE.Mesh(
-          new THREE.CylinderGeometry(t.r, t.r * 0.8, 0.65, 28, 1, true),
+          new THREE.CylinderGeometry(t.r, t.r * 0.8, 0.78, 28, 1, true),
           new THREE.MeshStandardMaterial({ color: lvl.theme.trapColor, emissive: lvl.theme.trapColor, emissiveIntensity: (lvl.id === 15 || lvl.id === 20) ? 0.6 : 0.05, side: THREE.BackSide })
         );
-        trapWall.position.set(t.x, -0.32, t.z);
+        trapWall.position.set(t.x, -0.38, t.z);
         boardGroup.add(trapWall);
 
         const trapRim = new THREE.Mesh(
           new THREE.RingGeometry(t.r, t.r + 0.08, 28),
-          new THREE.MeshBasicMaterial({ color: (lvl.id === 15 || lvl.id === 20) ? 0xff4500 : 0x000000, transparent: true, opacity: 0.65, side: THREE.DoubleSide })
+          new THREE.MeshBasicMaterial({ color: (lvl.id === 15 || lvl.id === 20) ? 0xff4500 : 0x000000, transparent: true, opacity: 0.7, side: THREE.DoubleSide })
         );
         trapRim.rotation.x = -Math.PI / 2;
-        trapRim.position.set(t.x, 0.015, t.z);
+        trapRim.position.set(t.x, 0.018, t.z);
         boardGroup.add(trapRim);
       });
 
-      const wallMatVisual = new THREE.MeshStandardMaterial({
-        color: lvl.theme.wallColor,
-        roughness: 0.25,
-        metalness: 0.6,
-        emissive: (lvl.id === 8 || lvl.id === 16 || lvl.id === 21) ? lvl.theme.wallColor : 0x000000,
-        emissiveIntensity: (lvl.id === 8 || lvl.id === 16 || lvl.id === 21) ? 0.35 : 0
+      const borderWoodMat = new THREE.MeshPhysicalMaterial({
+        map: borderWood.map,
+        bumpMap: borderWood.bumpMap,
+        bumpScale: 0.035,
+        roughness: 0.44,
+        metalness: 0.06,
+        clearcoat: 0.3,
+        clearcoatRoughness: 0.35
       });
 
-      [
-        { x: 0, z: -half - 0.25, w: boardSize + 1, d: 0.5, h: 0.9 },
-        { x: 0, z: half + 0.25, w: boardSize + 1, d: 0.5, h: 0.9 },
-        { x: -half - 0.25, z: 0, w: 0.5, d: boardSize, h: 0.9 },
-        { x: half + 0.25, z: 0, w: 0.5, d: boardSize, h: 0.9 },
-        ...lvl.walls.map(w => ({ ...w, h: 0.72 }))
-      ].forEach(w => {
-        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w.w, w.h, w.d), wallMatVisual);
+      const wallWoodColor = new THREE.Color(lvl.theme.wallColor).lerp(new THREE.Color(0x6b4423), 0.38);
+      const innerWallMat = new THREE.MeshPhysicalMaterial({
+        color: wallWoodColor,
+        map: borderWood.map,
+        bumpMap: borderWood.bumpMap,
+        bumpScale: 0.03,
+        roughness: 0.36,
+        metalness: 0.12,
+        clearcoat: 0.28,
+        clearcoatRoughness: 0.3,
+        emissive: (lvl.id === 8 || lvl.id === 16 || lvl.id === 21) ? lvl.theme.wallColor : 0x000000,
+        emissiveIntensity: (lvl.id === 8 || lvl.id === 16 || lvl.id === 21) ? 0.22 : 0
+      });
+
+      const borderWalls = [
+        { x: 0, z: -half - 0.3, w: boardSize + 1.2, d: 0.6, h: 1.05, isBorder: true },
+        { x: 0, z: half + 0.3, w: boardSize + 1.2, d: 0.6, h: 1.05, isBorder: true },
+        { x: -half - 0.3, z: 0, w: 0.6, d: boardSize, h: 1.05, isBorder: true },
+        { x: half + 0.3, z: 0, w: 0.6, d: boardSize, h: 1.05, isBorder: true }
+      ];
+
+      [...borderWalls, ...activeLayout.walls.map(w => ({ ...w, h: 0.76, isBorder: false }))].forEach(w => {
+        const mesh = new THREE.Mesh(
+          new THREE.BoxGeometry(w.w, w.h, w.d),
+          w.isBorder ? borderWoodMat : innerWallMat
+        );
         mesh.position.set(w.x, w.h / 2 - 0.05, w.z);
         mesh.castShadow = true;
         mesh.receiveShadow = true;
@@ -1033,15 +1371,60 @@
         boardBodies.push(body);
       });
 
-      ballMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(BALL_RADIUS, 36, 36),
-        new THREE.MeshStandardMaterial({
-          color: lvl.theme.ballColor,
-          metalness: lvl.theme.ballMetalness,
-          roughness: lvl.theme.ballRoughness
+      // Micro-brushed / machined steel micro-roughness map so rolling rotation is clearly visible
+      const microCanvas = document.createElement('canvas');
+      microCanvas.width = 256;
+      microCanvas.height = 256;
+      const mctx = microCanvas.getContext('2d');
+      mctx.fillStyle = '#383838';
+      mctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 900; i++) {
+        const v = 42 + Math.floor(Math.random() * 56);
+        mctx.fillStyle = `rgb(${v},${v},${v})`;
+        mctx.fillRect(Math.random() * 256, Math.random() * 256, 10 + Math.random() * 34, 1);
+      }
+      const microRoughMap = new THREE.CanvasTexture(microCanvas);
+      microRoughMap.wrapS = microRoughMap.wrapT = THREE.RepeatWrapping;
+      microRoughMap.repeat.set(2, 2);
+
+      // Real silver / stainless steel ball: high metalness, natural roughness (0.16), zero iridescence/clearcoat rings
+      const ballMat = new THREE.MeshStandardMaterial({
+        color: 0xd4d4d8,
+        metalness: 1.0,
+        roughness: 0.16,
+        roughnessMap: microRoughMap,
+        bumpMap: microRoughMap,
+        bumpScale: 0.004,
+        envMapIntensity: 1.55
+      });
+      ballMesh = new THREE.Mesh(new THREE.SphereGeometry(BALL_RADIUS, 64, 64), ballMat);
+
+      // Soft radial contact shadow on the board surface (not a hard flat circle)
+      const shCanvas = document.createElement('canvas');
+      shCanvas.width = 128;
+      shCanvas.height = 128;
+      const sctx = shCanvas.getContext('2d');
+      const sGrad = sctx.createRadialGradient(64, 64, 8, 64, 64, 62);
+      sGrad.addColorStop(0, 'rgba(0,0,0,0.55)');
+      sGrad.addColorStop(0.55, 'rgba(0,0,0,0.22)');
+      sGrad.addColorStop(1, 'rgba(0,0,0,0)');
+      sctx.fillStyle = sGrad;
+      sctx.fillRect(0, 0, 128, 128);
+      const shTex = new THREE.CanvasTexture(shCanvas);
+      const contactShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(BALL_RADIUS * 2.5, BALL_RADIUS * 2.5),
+        new THREE.MeshBasicMaterial({
+          map: shTex,
+          transparent: true,
+          depthWrite: false
         })
       );
+      contactShadow.rotation.x = -Math.PI / 2;
+      contactShadow.position.y = -BALL_RADIUS + 0.03;
+      contactShadow.name = 'contactShadow';
+      ballMesh.add(contactShadow);
       ballMesh.castShadow = true;
+      ballMesh.receiveShadow = true;
       scene.add(ballMesh);
 
       ballBody = new CANNON.Body({
@@ -1070,9 +1453,10 @@
       targetHolePos = null;
       ballBody.velocity.set(0, 0, 0);
       ballBody.angularVelocity.set(0, 0, 0);
-      ballBody.position.set(lvl.start.x, BALL_RADIUS + 0.3, lvl.start.z);
+      const sp = (activeLayout || lvl).start;
+      ballBody.position.set(sp.x, BALL_RADIUS + 0.3, sp.z);
       ballBody.collisionResponse = true;
-      ballMesh.position.set(lvl.start.x, BALL_RADIUS + 0.3, lvl.start.z);
+      ballMesh.position.set(sp.x, BALL_RADIUS + 0.3, sp.z);
     }
 
     function updateGyroButtonUI() {
@@ -1230,14 +1614,15 @@
 
           if (ballBody.position.y < BALL_RADIUS + 0.25) {
             const bx = ballBody.position.x, bz = ballBody.position.z;
-            if (Math.hypot(bx - lvl.goal.x, bz - lvl.goal.z) < lvl.goal.r * 0.78) {
+            const gl = activeLayout.goal;
+            if (Math.hypot(bx - gl.x, bz - gl.z) < gl.r * 0.78) {
               ballFallingState = 'win';
-              targetHolePos = { x: lvl.goal.x, z: lvl.goal.z };
+              targetHolePos = { x: gl.x, z: gl.z };
               sound.updateRollSound(0);
               sound.playWin();
             }
             if (!ballFallingState) {
-              for (const t of lvl.traps) {
+              for (const t of activeLayout.traps) {
                 if (Math.hypot(bx - t.x, bz - t.z) < t.r * 0.76) {
                   ballFallingState = 'trap';
                   targetHolePos = { x: t.x, z: t.z };
@@ -1270,6 +1655,11 @@
         const boardQuat = new THREE.Quaternion().setFromEuler(boardGroup.rotation);
         const ballQuat = new THREE.Quaternion(ballBody.quaternion.x, ballBody.quaternion.y, ballBody.quaternion.z, ballBody.quaternion.w);
         ballMesh.quaternion.copy(boardQuat).multiply(ballQuat);
+        const shadow = ballMesh.getObjectByName('contactShadow');
+        if (shadow) {
+          shadow.quaternion.copy(boardQuat).invert();
+          shadow.position.set(0, -BALL_RADIUS + 0.03, 0);
+        }
       }
 
       if (goalRingMesh) {
@@ -1303,7 +1693,7 @@
       totalScore += levelScore;
       updateHUD();
       const isLastLevel = currentLevelIdx >= LEVELS.length - 1;
-      document.getElementById('result-title').textContent = isLastLevel ? '🎊 恭喜全破 21 大關卡！' : `✨ 第 ${lvl.id} 關「${lvl.name}」過關！`;
+      document.getElementById('result-title').textContent = isLastLevel ? '🎊 恭喜全破 36 大關卡！' : `✨ 第 ${lvl.id} 關「${lvl.name}」過關！`;
       document.getElementById('result-subtitle').textContent = isLastLevel ? '您已征服所有物理難關！' : `剩餘時間獎勵 +${Math.round(timeLeft * 35)} 分`;
       document.getElementById('res-level-score').textContent = `+${levelScore.toLocaleString()}`;
       document.getElementById('res-total-score').textContent = totalScore.toLocaleString();
@@ -1363,7 +1753,7 @@
     });
 
     function escapeHTML(str) {
-      const map = { '&': '&', '<': '<', '>': '>', '"': '"', "'": "'" };
+      const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
       return String(str).replace(/[&<>"']/g, m => map[m]);
     }
 
