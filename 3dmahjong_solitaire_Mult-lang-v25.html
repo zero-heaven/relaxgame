@@ -492,15 +492,11 @@ th { background: #0f172a; position: sticky; top: 0; }
  <div class="form-row"><label data-i18n="soundFx">Sound Effects</label><input type="checkbox" id="chk-sound" checked /></div>
  <div class="form-row"><label data-i18n="autoUploadTop100">Auto-Upload to Internet Top 100 on Local Score</label><input type="checkbox" id="chk-auto-upload-top100" /></div>
  <div class="form-row">
- <label data-i18n="gsheetUrlLabel">Google Sheet URL</label>
- <input type="text" id="inp-gsheet-url" placeholder="https://docs.google.com/spreadsheets/d/..." />
- </div>
- <div class="form-row">
  <label data-i18n="topScoreLimitLabel">Top Score Limit</label>
  <input type="number" id="inp-top-score-limit" min="1" max="500" step="1" value="25" style="max-width:110px; text-align:right;" />
  </div>
  <div class="btn-grid">
- <button id="btn-upload-top100" class="primary-btn" data-i18n="uploadTop100">Upload to Internet Top 100 (Google Sheet)</button>
+ <button id="btn-upload-top100" class="primary-btn" data-i18n="uploadTop100">Upload to the global top 100</button>
  <button id="btn-view-top100" class="secondary-btn" data-i18n="viewTop100">View Internet Top 100</button>
  </div>
  <div id="top100-status-msg" style="font-size:0.78rem; color:#fbbf24; min-height:1em;"></div>
@@ -559,7 +555,7 @@ th { background: #0f172a; position: sticky; top: 0; }
  <p id="end-summary"></p>
  <div id="end-upload-status" style="font-size:0.78rem; color:#34d399; min-height:1em; margin-bottom:8px;"></div>
  <div class="btn-grid">
- <button id="btn-end-upload" class="primary-btn" style="grid-column: 1 / -1; background:#10b981; color:#fff;" data-i18n="uploadTop100">Upload to Internet Top 100 (Google Sheet)</button>
+ <button id="btn-end-upload" class="primary-btn" style="grid-column: 1 / -1; background:#10b981; color:#fff;" data-i18n="uploadTop100">Upload to the global top 100</button>
  <button id="btn-end-next" class="primary-btn" data-i18n="nextLevel">Next Level</button>
  <button id="btn-end-shuffle" class="secondary-btn" data-i18n="shuffle">Shuffle Tiles</button>
  <button id="btn-end-retry" class="secondary-btn" data-i18n="retry">Retry</button>
@@ -595,7 +591,7 @@ const I18N = {
  unlimitedMode: 'Unlimited Level Mode', language: 'Language', tableTheme: 'Table Color & Pattern',
  tileColor: 'Tile Back & Body Color', tileFaceSet: 'Tile Face Style',
  lock3dSetting: 'Lock 3D Camera Angle', highlightFree: 'Highlight Playable Tiles',
- soundFx: 'Sound Effects', uploadTop100: 'Upload to Internet Top 100 (Google Sheet)', viewTop100: 'View Internet Top 100', autoUploadTop100: 'Auto-Upload to Internet Top 100 on Local Score', gsheetUrlLabel: 'Google Sheet CSV/GViz URL', internetTop100: 'Internet Top 100', uploadedMsg: 'Uploaded score to Internet Top 100.', uploadFailMsg: 'Upload failed or endpoint not configured.', exportJson: 'Export JSON', importJson: 'Import JSON',
+ soundFx: 'Sound Effects', uploadTop100: 'Upload to the global top 100', viewTop100: 'View Internet Top 100', autoUploadTop100: 'Auto-Upload to Internet Top 100 on Local Score', internetTop100: 'Internet Top 100', uploadedMsg: 'Uploaded score to Internet Top 100.', uploadFailMsg: 'Upload failed or endpoint not configured.', exportJson: 'Export JSON', importJson: 'Import JSON',
  time: 'Time', timeUsed: 'Time Used', date: 'Date', clear: 'Clear', savePlay: 'Save & Play',
  nextLevel: 'Next Level', retry: 'Retry', stageClear: 'Stage Clear!', noMoves: 'No More Moves!'
  },
@@ -612,7 +608,7 @@ const I18N = {
  unlimitedMode: '無限關卡模式', language: '語言', tableTheme: '牌桌顏色與花紋',
  tileColor: '麻將牌背顏色', tileFaceSet: '牌面風格',
  lock3dSetting: '鎖定 3D 旋轉角度', highlightFree: '高亮可選牌',
- soundFx: '音效', uploadTop100: '使用 Google 試算表上傳全球百大', viewTop100: '查看全球百大排行榜', autoUploadTop100: '本機破紀錄/結算時自動上傳全球百大', gsheetUrlLabel: 'Google 試算表網址', topScoreLimitLabel: '排行榜上限筆數', internetTop100: '全球百大排行榜', uploadedMsg: '已上傳分數至全球百大排行榜。', uploadFailMsg: '上傳失敗或尚未設定接收網址。', exportJson: '匯出 JSON', importJson: '匯入 JSON',
+ soundFx: '音效', uploadTop100: '上傳至世界前100名', viewTop100: '查看全球百大排行榜', autoUploadTop100: '本機破紀錄/結算時自動上傳全球百大', topScoreLimitLabel: '排行榜上限筆數', internetTop100: '全球百大排行榜', uploadedMsg: '已上傳分數至全球百大排行榜。', uploadFailMsg: '上傳失敗或尚未設定接收網址。', exportJson: '匯出 JSON', importJson: '匯入 JSON',
  time: '時間', timeUsed: '已用時間', date: '日期', clear: '清除', savePlay: '儲存並遊玩',
  nextLevel: '下一關', retry: '重試', stageClear: '過關成功！', noMoves: '已無可消除的牌！'
  },
@@ -629,7 +625,7 @@ const I18N = {
  unlimitedMode: '无限关卡模式', language: '语言', tableTheme: '牌桌颜色与花纹',
  tileColor: '麻将牌背颜色', tileFaceSet: '牌面风格',
  lock3dSetting: '锁定 3D 旋转角度', highlightFree: '高亮可选牌',
- soundFx: '音效', uploadTop100: '使用 Google 表格上传全球百大', viewTop100: '查看全球百大排行榜', autoUploadTop100: '本地得分完成后自动上传全球百大', gsheetUrlLabel: 'Google 表格链接', topScoreLimitLabel: '排行榜上限笔数', internetTop100: '全球百大排行榜', uploadedMsg: '已上传分数至全球百大排行榜。', uploadFailMsg: '上传失败或尚未配置接口链接。', exportJson: '导出 JSON', importJson: '导入 JSON',
+ soundFx: '音效', uploadTop100: '上传至世界前100名', viewTop100: '查看全球百大排行榜', autoUploadTop100: '本地得分完成后自动上传全球百大', topScoreLimitLabel: '排行榜上限笔数', internetTop100: '全球百大排行榜', uploadedMsg: '已上传分数至全球百大排行榜。', uploadFailMsg: '上传失败或尚未配置接口链接。', exportJson: '导出 JSON', importJson: '导入 JSON',
  time: '时间', timeUsed: '已用时间', date: '日期', clear: '清除', savePlay: '保存并游玩',
  nextLevel: '下一关', retry: '重试', stageClear: '通关成功！', noMoves: '已无可消除的牌！'
  },
@@ -646,7 +642,7 @@ const I18N = {
  unlimitedMode: '無限レベルモード', language: '言語', tableTheme: '卓の色と模様',
  tileColor: '牌の背面カラー', tileFaceSet: '牌のデザイン',
  lock3dSetting: '3Dカメラ角度をロック', highlightFree: '選択可能な牌を強調',
- soundFx: '効果音', uploadTop100: 'Googleスプレッドシートで世界TOP100へ送信', viewTop100: '世界TOP100を見る', autoUploadTop100: 'ローカルスコア確定時に世界TOP100へ自動送信', gsheetUrlLabel: 'GoogleスプレッドシートURL', topScoreLimitLabel: 'ランキング上限件数', internetTop100: '世界TOP100', uploadedMsg: '世界TOP100へスコアを送信しました。', uploadFailMsg: '送信に失敗したか、送信先URLが未設定です。', exportJson: 'JSON出力', importJson: 'JSON読込',
+ soundFx: '効果音', uploadTop100: '世界トップ100にアップロード', viewTop100: '世界TOP100を見る', autoUploadTop100: 'ローカルスコア確定時に世界TOP100へ自動送信', topScoreLimitLabel: 'ランキング上限件数', internetTop100: '世界TOP100', uploadedMsg: '世界TOP100へスコアを送信しました。', uploadFailMsg: '送信に失敗したか、送信先URLが未設定です。', exportJson: 'JSON出力', importJson: 'JSON読込',
  time: 'タイム', timeUsed: '経過時間', date: '日付', clear: 'クリア', savePlay: '保存してプレイ',
  nextLevel: '次のレベル', retry: 'リトライ', stageClear: 'ステージクリア！', noMoves: '手詰まりです！'
  }
@@ -1156,8 +1152,6 @@ class Mahjong3DApp {
  document.getElementById('chk-sound').checked = this.settings.sound;
  const autoChk = document.getElementById('chk-auto-upload-top100');
  if (autoChk) autoChk.checked = Boolean(this.settings.autoUploadTop100);
- const sheetInp = document.getElementById('inp-gsheet-url');
- if (sheetInp) sheetInp.value = this.settings.gsheetUrl || '';
  const limitInp = document.getElementById('inp-top-score-limit');
  if (limitInp) limitInp.value = String(Math.max(1, Math.min(500, Math.floor(Number(this.settings.topScoreLimit) || 25))));
  applyLanguage(this.settings.lang);
@@ -2261,7 +2255,7 @@ showNoMovesModal() {
  this.saveProgress(true);
  };
 
- const url = (this.settings.gsheetUrl || document.getElementById('inp-gsheet-url')?.value || '').trim();
+ const url = (this.settings.gsheetUrl || '').trim();
  if (!url) {
  await markUploaded();
  if (showStatus) this.setTop100Status(`${dict.uploadedMsg} (${scoreVal})`, false);
@@ -2283,7 +2277,7 @@ showNoMovesModal() {
  }
  async fetchInternetTop100Rows() {
  const cached = await store.get('internetTop100', []);
- const url = (this.settings.gsheetUrl || document.getElementById('inp-gsheet-url')?.value || '').trim();
+ const url = (this.settings.gsheetUrl || '').trim();
  if (url && url.includes('/exec')) {
  try {
  const sep = url.includes('?') ? '&' : '?';
@@ -2675,7 +2669,7 @@ tr.rank-3 td { background: rgba(217,119,6,0.05); }
  }
  const esc = (v) => String(v ?? '').replace(/[<>&"']/g, (c) => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
  const list = await this.fetchInternetTop100Rows();
- const url = (this.settings.gsheetUrl || document.getElementById('inp-gsheet-url')?.value || '').trim();
+ const url = (this.settings.gsheetUrl || '').trim();
  const html = this.buildGrandLeaderboardHTML(list, url, 100); // Change 100 to match
  const blobUrl = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
  const win = window.open(blobUrl, '_blank');
@@ -2943,7 +2937,11 @@ document.getElementById('sel-difficulty').addEventListener('change', (e) => {
  this.settings.sound = document.getElementById('chk-sound').checked;
  this.settings.autoUploadTop100 = document.getElementById('chk-auto-upload-top100').checked;
  this.settings.topScoreLimit = Math.max(1, Math.min(500, Math.floor(Number(document.getElementById('inp-top-score-limit')?.value) || 25)));
+ 
+  if (!this.settings.gsheetUrl || !this.settings.gsheetUrl.trim()) { this.settings.gsheetUrl = 'https://script.google.com/macros/s/AKfycbwE3P7elVlEmrzUyuQE6NlTYubtNjYfI5xeKNBTLVmPa-f9tnUESA4Z55mBrdnGD8ac/exec'; }
+/* remove this and replace above code
  this.settings.gsheetUrl = (document.getElementById('inp-gsheet-url').value || '').trim() || 'https://script.google.com/macros/s/AKfycbwE3P7elVlEmrzUyuQE6NlTYubtNjYfI5xeKNBTLVmPa-f9tnUESA4Z55mBrdnGD8ac/exec';
+*/
  await store.set('settings', this.settings);
  if (modeChanged) {
  await this.switchScreenMode(pickedMode, true);
@@ -2951,7 +2949,7 @@ document.getElementById('sel-difficulty').addEventListener('change', (e) => {
  this.applyVisualSettings();
  }
  };
- ['sel-screen-mode', 'sel-lang', 'sel-table-theme', 'sel-tile-color', 'sel-face-set', 'chk-lock-angle', 'chk-highlight-free', 'chk-sound', 'chk-auto-upload-top100', 'inp-gsheet-url', 'inp-top-score-limit'].forEach((id) => document.getElementById(id).addEventListener('change', saveSettings));
+ ['sel-screen-mode', 'sel-lang', 'sel-table-theme', 'sel-tile-color', 'sel-face-set', 'chk-lock-angle', 'chk-highlight-free', 'chk-sound', 'chk-auto-upload-top100', 'inp-top-score-limit'].forEach((id) => document.getElementById(id).addEventListener('change', saveSettings));
  document.getElementById('btn-upload-top100').addEventListener('click', async () => {
  await saveSettings();
  const candidate = await this.getUploadCandidateEntry();
